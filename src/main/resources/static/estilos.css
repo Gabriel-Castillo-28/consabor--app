@@ -1,0 +1,898 @@
+/* ==========================================================================
+VARIABLES DE COLOR Y TIPOGRAFÍA
+========================================================================== */
+:root {
+--negro:    #111111;
+--negro-2:  #1C1C1C;
+--negro-3:  #252525;
+--dorado:   #C9A84C;
+--dorado-2: #E8C96A;
+--crema:    #F5F0E8;
+--crema-2:  #EDE8DF;
+--olivo:    #5A6B3E;
+--mostaza:  #B8892A;
+--blanco:   #FFFFFF;
+--gris:     #888888;
+--gris-2:   #555555;
+
+--fuente-titulos: 'Playfair Display', Georgia, serif;
+--fuente-texto: 'Lato', sans-serif;
+}
+
+/* ==========================================================================
+CONFIGURACIÓN GENERAL Y REGLAS BASE
+========================================================================== */
+html {
+scroll-behavior: smooth;
+}
+
+body {
+font-family: var(--fuente-texto);
+background: var(--crema);
+color: var(--negro);
+padding-top: 68px; /* Compensación por la barra de navegación fija */
+}
+
+/* Utilidades de color custom para integrarse con Bootstrap */
+.text-dorado {
+color: var(--dorado) !important;
+}
+
+.bg-negro {
+background-color: var(--negro) !important;
+}
+
+.bg-negro-2 {
+background-color: var(--negro-2) !important;
+}
+
+/* ==========================================================================
+ESTILOS DE LOS BOTONES
+========================================================================== */
+.btn-dorado {
+display: inline-block;
+background: var(--dorado);
+color: var(--negro);
+font-family: var(--fuente-texto);
+font-weight: 700;
+font-size: 0.85rem;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+padding: 0.85rem 2.2rem;
+cursor: pointer;
+border: none;
+text-decoration: none;
+transition: background 0.25s ease-in-out, transform 0.2s ease;
+}
+
+.btn-dorado:hover {
+background: var(--dorado-2);
+color: var(--negro);
+transform: translateY(-2px);
+}
+
+.btn-borde-blanco {
+display: inline-block;
+border: 2px solid var(--blanco);
+color: var(--blanco);
+font-family: var(--fuente-texto);
+font-weight: 700;
+font-size: 0.85rem;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+padding: 0.85rem 2.2rem;
+cursor: pointer;
+background: transparent;
+text-decoration: none;
+transition: background 0.25s ease-in-out, border-color 0.25s ease;
+}
+
+.btn-borde-blanco:hover {
+background: rgba(255, 255, 255, 0.15);
+color: var(--blanco);
+}
+
+.btn-borde-dorado {
+display: inline-block;
+border: 2px solid var(--dorado);
+color: var(--dorado);
+font-family: var(--fuente-texto);
+font-weight: 700;
+font-size: 0.85rem;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+padding: 0.85rem 2.2rem;
+cursor: pointer;
+background: transparent;
+text-decoration: none;
+transition: background 0.25s, color 0.25s;
+}
+
+.btn-borde-dorado:hover {
+background: var(--dorado);
+color: var(--negro);
+}
+
+/* ==========================================================================
+TIPOGRAFÍA Y ETIQUETAS DE SECCIÓN
+========================================================================== */
+.etiqueta-seccion {
+font-family: var(--fuente-texto);
+font-size: clamp(0.7rem, 1.5vw, 0.78rem);
+font-weight: 700;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(--dorado);
+margin-bottom: 0.6rem;
+}
+
+.etiqueta-seccion.dorada {
+color: var(--dorado);
+}
+
+.titulo-seccion {
+font-family: var(--fuente-titulos);
+font-size: clamp(1.8rem, 4vw, 2.5rem);
+font-weight: 600;
+line-height: 1.2;
+color: var(--negro);
+margin-bottom: 1.2rem;
+}
+
+.titulo-seccion.claro {
+color: var(--crema);
+}
+
+/* ==========================================================================
+BARRA DE NAVEGACIÓN (INTEGRADA CON NAVBAR BOOTSTRAP)
+========================================================================== */
+.barra-navegacion {
+height: 68px;
+background: rgba(17, 17, 17, 0.97) !important;
+border-bottom: 1px solid rgba(201, 168, 76, 0.2);
+backdrop-filter: blur(8px);
+}
+
+.logo-principal {
+font-family: var(--fuente-titulos);
+font-size: 1rem;
+font-weight: 700;
+color: var(--dorado);
+letter-spacing: 0.08em;
+}
+
+.logo-secundario {
+font-family: var(--fuente-titulos);
+font-size: 0.75rem;
+color: var(--crema);
+letter-spacing: 0.15em;
+}
+
+.enlaces-menu .enlace {
+font-size: 0.8rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: var(--crema) !important;
+padding: 0.5rem 0 !important;
+border-bottom: 2px solid transparent;
+transition: color 0.2s, border-color 0.2s;
+}
+
+.enlaces-menu .enlace:hover,
+.enlaces-menu .enlace.activo {
+color: var(--dorado) !important;
+border-bottom-color: var(--dorado);
+}
+
+.boton-nav {
+background: var(--dorado);
+color: var(--negro) !important;
+font-size: 0.75rem;
+font-weight: 700;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+padding: 0.55rem 1.4rem;
+transition: background 0.2s;
+display: inline-block;
+}
+
+.boton-nav:hover {
+background: var(--dorado-2);
+}
+
+/* Botón Hamburguesa Personalizado */
+.custom-toggler {
+border-color: rgba(201, 168, 76, 0.5) !important;
+}
+
+.custom-toggler .navbar-toggler-icon {
+background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(201, 168, 76, 1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E") !important;
+}
+
+/* Ajustes Responsive del Menú en Dispositivos Móviles */
+@media (max-width: 991.98px) {
+.navbar-collapse {
+background: rgba(17, 17, 17, 0.98);
+padding: 1.5rem;
+border-bottom: 1px solid rgba(201, 168, 76, 0.3);
+margin-top: 8px;
+}
+}
+
+/* ==========================================================================
+SECCIÓN HERO / PRINCIPAL
+========================================================================== */
+.principal {
+position: relative;
+min-height: calc(100vh - 68px);
+background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=85') center/cover no-repeat;
+}
+
+.capa-oscura {
+position: absolute;
+inset: 0;
+background: rgba(0, 0, 0, 0.55);
+}
+
+.titulo-principal {
+font-family: var(--fuente-titulos);
+font-size: clamp(2.5rem, 6vw, 4.2rem);
+line-height: 1.1;
+}
+
+.titulo-principal em {
+font-style: italic;
+color: var(--dorado-2);
+}
+
+.linea-dorada {
+width: 60px;
+height: 2px;
+background: var(--dorado);
+}
+
+.subtitulo-principal {
+color: rgba(255, 255, 255, 0.85);
+letter-spacing: 0.04em;
+}
+
+/* Parallax suave a partir de Pantallas Medianas */
+@media (min-width: 768px) {
+.principal {
+background-attachment: fixed;
+}
+}
+
+/* ==========================================================================
+SECCIÓN SOBRE NOSOTROS
+========================================================================== */
+.sobre-nosotros {
+background: var(--crema);
+}
+
+.parrafo-sobre {
+color: var(--gris-2);
+line-height: 1.8;
+font-size: 0.97rem;
+}
+
+.icono-estadistica {
+font-size: 1.4rem;
+color: var(--dorado);
+margin-bottom: 0.4rem;
+}
+
+.numero-estadistica {
+font-family: var(--fuente-titulos);
+font-size: clamp(1.5rem, 3vw, 2rem);
+font-weight: 700;
+color: var(--negro);
+line-height: 1;
+}
+
+.texto-estadistica {
+font-size: 0.75rem;
+color: var(--gris);
+line-height: 1.4;
+text-transform: uppercase;
+letter-spacing: 0.05em;
+}
+
+.foto-chef {
+width: 100%;
+height: 480px;
+object-fit: cover;
+object-position: top;
+}
+
+.tarjeta-chef {
+position: absolute;
+bottom: -2rem;
+right: 1rem;
+background: var(--olivo);
+color: var(--crema);
+max-width: 280px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+@media (max-width: 575.98px) {
+.tarjeta-chef {
+position: relative;
+bottom: 0;
+right: 0;
+max-width: 100%;
+margin-top: -3rem;
+}
+}
+
+.chef-etiqueta {
+font-size: 0.72rem;
+font-weight: 700;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(--dorado-2);
+margin-bottom: 0.4rem;
+}
+
+.chef-nombre {
+font-family: var(--fuente-titulos);
+font-size: 1.5rem;
+font-weight: 600;
+color: var(--blanco);
+margin-bottom: 0.8rem;
+}
+
+.chef-biografia {
+font-size: 0.82rem;
+line-height: 1.7;
+color: rgba(245, 240, 232, 0.85);
+}
+
+/* ==========================================================================
+SECCIÓN MENÚ
+========================================================================== */
+.seccion-menu {
+background: var(--negro);
+}
+
+.categoria-menu {
+background: rgba(255, 255, 255, 0.02);
+transition: border-color 0.3s ease;
+}
+
+.categoria-menu:hover {
+border-color: rgba(201, 168, 76, 0.4) !important;
+}
+
+.titulo-categoria {
+font-family: var(--fuente-titulos);
+font-size: 1.15rem;
+color: var(--dorado);
+border-bottom-color: rgba(201, 168, 76, 0.25) !important;
+}
+
+.plato {
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+gap: 1rem;
+border-bottom-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.info-plato {
+display: flex;
+flex-direction: column;
+gap: 0.3rem;
+}
+
+.nombre-plato {
+font-family: var(--fuente-titulos);
+font-size: 0.95rem;
+color: var(--crema);
+font-weight: 600;
+}
+
+.descripcion-plato {
+font-size: 0.78rem;
+color: var(--gris);
+line-height: 1.5;
+}
+
+.precio-plato {
+font-family: var(--fuente-titulos);
+font-size: 1rem;
+color: var(--dorado);
+font-weight: 600;
+white-space: nowrap;
+}
+
+/* ==========================================================================
+SECCIÓN GALERÍA
+========================================================================== */
+.galeria {
+background: var(--negro-2);
+}
+
+.texto-galeria {
+background: rgba(255, 255, 255, 0.03);
+border-color: rgba(201, 168, 76, 0.15) !important;
+}
+
+.titulo-texto-galeria {
+font-family: var(--fuente-titulos);
+font-size: 1.2rem;
+color: var(--dorado);
+margin-bottom: 0.8rem;
+}
+
+.descripcion-texto-galeria {
+font-size: 0.85rem;
+color: rgba(255, 255, 255, 0.7);
+line-height: 1.7;
+}
+
+.sello-galeria {
+display: flex;
+flex-direction: column;
+line-height: 1;
+}
+
+.sello-texto {
+font-family: var(--fuente-titulos);
+font-size: 1.4rem;
+font-weight: 700;
+color: var(--dorado);
+letter-spacing: 0.08em;
+}
+
+.sello-subtexto {
+font-family: var(--fuente-titulos);
+font-size: 0.85rem;
+color: var(--crema);
+letter-spacing: 0.15em;
+}
+
+/* Grid de Galería Personalizado */
+.cuadricula-galeria {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+grid-auto-rows: 160px;
+}
+
+.item-galeria {
+overflow: hidden;
+cursor: pointer;
+position: relative;
+border-radius: 4px;
+}
+
+.item-galeria img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+transition: transform 0.4s ease, filter 0.3s ease;
+filter: brightness(0.85);
+}
+
+.item-galeria:hover img {
+transform: scale(1.06);
+filter: brightness(1);
+}
+
+@media (min-width: 992px) {
+.cuadricula-galeria {
+grid-template-columns: repeat(4, 1fr);
+}
+
+.item-galeria.alta {
+grid-row: span 2;
+}
+}
+
+/* ==========================================================================
+SECCIÓN RESERVAS
+========================================================================== */
+.seccion-reservas {
+background: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1400&q=80') center/cover no-repeat;
+}
+
+.seccion-reservas::before {
+content: '';
+position: absolute;
+inset: 0;
+background: rgba(10, 10, 10, 0.85);
+}
+
+.titulo-reservas {
+font-family: var(--fuente-titulos);
+font-size: clamp(1.8rem, 3.5vw, 2.2rem);
+color: var(--blanco);
+line-height: 1.25;
+}
+
+.subtitulo-reservas {
+color: rgba(255, 255, 255, 0.55);
+font-size: 0.82rem;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+}
+
+.telefono-reservas {
+color: var(--dorado);
+font-size: 1.15rem;
+font-weight: 700;
+font-family: var(--fuente-titulos);
+transition: color 0.2s;
+}
+
+.telefono-reservas:hover {
+color: var(--dorado-2);
+}
+
+.formulario-reservas {
+background: var(--blanco);
+}
+
+/* Sobrescribir estilos de los inputs de Bootstrap para mantener diseño */
+.formulario-reservas .form-control {
+border: 1px solid #DEDEDE;
+padding: 0.7rem 0.9rem;
+font-family: var(--fuente-texto);
+font-size: 0.9rem;
+color: var(--negro);
+border-radius: 0;
+}
+
+.formulario-reservas .form-control:focus {
+border-color: var(--dorado);
+box-shadow: 0 0 0 0.2rem rgba(201, 168, 76, 0.25);
+}
+
+.mensaje-formulario {
+padding: 0.8rem;
+font-size: 0.85rem;
+display: none;
+border-left: 3px solid;
+}
+
+.mensaje-formulario.exito {
+display: block;
+background: #f0faf0;
+border-color: #4caf50;
+color: #2e7d32;
+}
+
+.mensaje-formulario.error {
+display: block;
+background: #fff3f3;
+border-color: #e53935;
+color: #c62828;
+}
+
+/* ==========================================================================
+SECCIÓN CONTACTO
+========================================================================== */
+.seccion-contacto {
+background: var(--negro);
+}
+
+.titulo-contacto {
+font-family: var(--fuente-titulos);
+font-size: clamp(1.8rem, 3.5vw, 2.2rem);
+color: var(--blanco);
+}
+
+.lista-contacto li {
+color: rgba(245, 240, 232, 0.8);
+font-size: 0.92rem;
+line-height: 1.6;
+}
+
+.etiqueta-redes {
+font-size: 0.75rem;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(--gris);
+}
+
+.icono-red {
+width: 42px;
+height: 42px;
+border: 1px solid rgba(201, 168, 76, 0.3);
+display: flex;
+align-items: center;
+justify-content: center;
+color: var(--dorado);
+font-size: 1rem;
+text-decoration: none;
+transition: background 0.2s, color 0.2s;
+}
+
+.icono-red:hover {
+background: var(--dorado);
+color: var(--negro);
+}
+
+.imagen-mapa {
+height: 380px;
+object-fit: cover;
+filter: brightness(0.9);
+}
+
+.marcador-mapa {
+position: absolute;
+bottom: 1.5rem;
+left: 1.5rem;
+background: var(--dorado);
+color: var(--negro);
+display: flex;
+align-items: flex-start;
+font-size: 0.82rem;
+font-weight: 700;
+line-height: 1.5;
+}
+
+/* ==========================================================================
+PIE DE PÁGINA / FOOTER
+========================================================================== */
+.pie-pagina {
+background: var(--negro-2);
+border-top: 1px solid rgba(201, 168, 76, 0.15);
+}
+
+.logo-pie-principal {
+font-family: var(--fuente-titulos);
+font-size: 1.1rem;
+font-weight: 700;
+color: var(--dorado);
+letter-spacing: 0.08em;
+}
+
+.logo-pie-secundario {
+font-family: var(--fuente-titulos);
+font-size: 0.8rem;
+color: var(--crema);
+letter-spacing: 0.15em;
+}
+
+.descripcion-pie,
+.descripcion-newsletter {
+font-size: 0.82rem;
+color: var(--gris);
+line-height: 1.7;
+}
+
+.titulo-columna-pie {
+font-size: 0.78rem;
+font-weight: 700;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(--dorado);
+}
+
+.enlaces-pie a {
+font-size: 0.85rem;
+color: var(--gris);
+transition: color 0.2s;
+}
+
+.enlaces-pie a:hover {
+color: var(--dorado);
+}
+
+.input-newsletter {
+background: rgba(255, 255, 255, 0.08) !important;
+border: 1px solid rgba(201, 168, 76, 0.2) !important;
+color: var(--crema) !important;
+font-size: 0.85rem;
+border-radius: 0 !important;
+}
+
+.input-newsletter::placeholder {
+color: rgba(255, 255, 255, 0.35);
+}
+
+.boton-newsletter {
+padding: 0.65rem 1.2rem;
+font-size: 0.78rem;
+letter-spacing: 0.08em;
+white-space: nowrap;
+}
+
+.etiqueta-pagos {
+font-size: 0.72rem;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+color: var(--gris);
+}
+
+.icono-pago {
+height: 22px;
+width: auto;
+filter: brightness(0) invert(0.6);
+transition: filter 0.2s;
+}
+
+.icono-pago:hover {
+filter: brightness(0) invert(1);
+}
+
+.pie-inferior {
+background: rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================================================
+ESTILOS EXCLUSIVOS PARA PEDIDO.HTML
+========================================================================== */
+
+.fondo-pedido {
+  position: relative;
+  background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=85') center/cover no-repeat;
+  background-attachment: fixed; /* Para que el fondo no se mueva al hacer scroll */
+}
+
+/* El logo grande para la página de pedido */
+.logo-pedido {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Centrado */
+  text-decoration: none;
+  margin-bottom: 2rem;
+}
+
+.logo-pedido .logo-principal-grande {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(2.5rem, 5vw, 4rem); /* Letra grande y responsiva */
+  font-weight: 700;
+  color: var(--dorado);
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.logo-pedido .logo-secundario-grande {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  color: var(--crema);
+  letter-spacing: 0.2em;
+  margin-top: 0.5rem;
+}
+
+/* Ajustes a los textos del carrito para el fondo oscuro */
+.texto-claro {
+  color: var(--crema) !important;
+}
+
+.texto-claro-muted {
+  color: rgba(245, 240, 232, 0.7) !important;
+}
+
+/* ==========================================================================
+SECCIÓN COMENTARIOS / TESTIMONIOS
+========================================================================== */
+.seccion-comentarios {
+  background: var(--crema); /* Mismo fondo que Sobre Nosotros */
+}
+
+.tarjeta-comentario {
+  background: var(--blanco);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  padding: 2rem;
+  height: 100%; /* Para que todas las tarjetas midan lo mismo */
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tarjeta-comentario:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.icono-comilla {
+  color: var(--dorado);
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  opacity: 0.8;
+}
+
+/* 🪄 LA MAGIA PARA CORTAR EL TEXTO CON "..." */
+.texto-comentario {
+  color: var(--gris-2);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  font-style: italic;
+  flex-grow: 1;
+  margin-bottom: 1.5rem;
+  
+  /* Propiedades para el corte (Line-clamp) */
+  display: -webkit-box;
+  -webkit-line-clamp: 4; /* Número máximo de líneas */
+  line-clamp: 4;  
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cliente-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  padding-top: 1rem;
+}
+
+.avatar-cliente {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: var(--crema-2); /* Por si la imagen tarda en cargar */
+  border: 2px solid var(--dorado);
+}
+
+.nombre-cliente {
+  font-family: var(--fuente-titulos);
+  color: var(--negro);
+  font-weight: 600;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.estrellas-cliente {
+  color: var(--mostaza); /* Color mostaza/dorado para las estrellas */
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  margin-top: 0.2rem;
+}
+
+/* ==========================================================================
+TARJETAS DE PLATOS (PÁGINA MENÚ COMPLETO)
+========================================================================== */
+.tarjeta-plato {
+  background: var(--blanco);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.tarjeta-plato:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.imagen-plato-card {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  background-color: var(--crema-2);
+}
+
+.info-plato-card {
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: space-between;
+}
+
+.nombre-plato-card {
+  font-family: var(--fuente-titulos);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--negro);
+  margin-bottom: 0.5rem;
+}
+
+.precio-plato-card {
+  font-family: var(--fuente-titulos);
+  font-size: 1.2rem;
+  color: var(--dorado);
+  font-weight: 700;
+}

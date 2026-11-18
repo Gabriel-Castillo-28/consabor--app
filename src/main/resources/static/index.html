@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Con Sabor a Arequipa – Cocina Fusión Arequipeña</title>
+
+  <!-- GOOGLE FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <!-- BOOTSTRAP 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- FONT AWESOME (ICONOS) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- MIS ESTILOS PERSONALIZADOS -->
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGACION (BOOTSTRAP NAVBAR) -->
+  <nav class="navbar navbar-expand-lg fixed-top barra-navegacion" id="barra-navegacion" aria-label="Navegación principal">
+    <div class="container-fluid px-lg-5">
+      <a class="navbar-brand logo d-flex flex-column m-0" href="#inicio">
+        <span class="logo-principal">CON SABOR</span>
+        <span class="logo-secundario">A Arequipa</span>
+      </a>
+
+      <!-- BOTON HAMBURGUESA BOOTSTRAP -->
+      <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNavegacion" aria-controls="menuNavegacion" aria-expanded="false" aria-label="Abrir menú de navegación">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- ENLACES DE NAVEGACION -->
+      <div class="collapse navbar-collapse" id="menuNavegacion">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 enlaces-menu gap-lg-4">
+          <li class="nav-item">
+            <a href="#inicio" class="nav-link enlace activo" aria-current="page">Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a href="#nosotros" class="nav-link enlace">Nosotros</a>
+          </li>
+          <li class="nav-item">
+            <a href="#menu" class="nav-link enlace">Menú</a>
+          </li>
+          <li class="nav-item">
+            <a href="#galeria" class="nav-link enlace">Galería</a>
+          </li>
+          <li class="nav-item">
+            <a href="#dejar-comentario" class="nav-link enlace">Opinión</a>
+          </li>
+          <li class="nav-item">
+            <a href="#contacto" class="nav-link enlace">Contacto</a>
+          </li>
+        </ul>
+        <div class="d-flex">
+          <a href="pedido.html" class="boton-nav text-decoration-none">
+            <i class="fa-solid fa-cart-shopping me-2"></i> ¡Pruébalo Ya!
+            <span id="contador-carrito" class="badge bg-danger ms-1">0</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main id="contenido-principal">
+
+    <!-- SECCION PRINCIPAL HERO -->
+    <header class="principal d-flex align-items-center" id="inicio">
+      <div class="capa-oscura"></div>
+      <div class="container position-relative z-2">
+        <div class="row">
+          <div class="col-lg-8 text-start ps-lg-4">
+            <h1 class="titulo-principal display-2 fw-bold text-white mb-3">
+              Donde el legado<br/>
+              <em class="fst-italic text-dorado">se viste de nuevo</em>
+            </h1>
+            <div class="linea-dorada mb-3"></div>
+            <p class="subtitulo-principal fs-5 fst-italic text-white-80 mb-4">Cocina de sello con espíritu de valle</p>
+            <div class="botones-principales d-flex flex-wrap gap-3">
+              <a href="pedido.html" class="btn-dorado">
+                <i class="fa-solid fa-cart-shopping me-2"></i> Pide y Disfruta
+              </a>
+              <a href="#menu" class="btn-borde-blanco">Ver Menú</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SOBRE NOSOTROS -->
+    <section class="sobre-nosotros py-5" id="nosotros">
+      <div class="container py-lg-4">
+        <div class="row g-5 align-items-center">
+          <!-- Texto -->
+          <div class="col-lg-6 text-sobre">
+            <p class="etiqueta-seccion">Sobre Nosotros</p>
+            <h2 class="titulo-seccion mb-4">Nuestra historia,<br/>nuestra pasión</h2>
+            <p class="parrafo-sobre">
+              Con Sabor a Perú nace en el corazón de Arequipa con el propósito de revalorizar nuestra herencia culinaria a través de una mirada moderna y creativa.
+            </p>
+            <p class="parrafo-sobre">
+              Fusionamos técnicas contemporáneas con ingredientes locales de la más alta calidad, trabajando de la mano con productores artesanales y agricultores de nuestra región.
+            </p>
+            <p class="parrafo-sobre mb-4">
+              Cada plato cuenta una historia, cada bocado es una experiencia que celebra lo mejor de nuestra tierra.
+            </p>
+
+            <!-- Estadísticas (Grid de Bootstrap) -->
+            <div class="estadisticas row pt-4 border-top border-secondary-subtle g-3">
+              <div class="col-4 dato-estadistica">
+                <i class="fa-solid fa-award icono-estadistica" aria-hidden="true"></i>
+                <span class="numero-estadistica">8+</span>
+                <span class="texto-estadistica">Años de<br/>experiencia</span>
+              </div>
+              <div class="col-4 dato-estadistica">
+                <i class="fa-solid fa-trophy icono-estadistica" aria-hidden="true"></i>
+                <span class="numero-estadistica">12</span>
+                <span class="texto-estadistica">Premios y<br/>reconocimientos</span>
+              </div>
+              <div class="col-4 dato-estadistica">
+                <i class="fa-solid fa-users icono-estadistica" aria-hidden="true"></i>
+                <span class="numero-estadistica">15K+</span>
+                <span class="texto-estadistica">Clientes<br/>satisfechos</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Imagen del chef -->
+          <div class="col-lg-6 position-relative imagen-sobre mt-5 mt-lg-0">
+            <img
+              src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=520&q=80"
+              alt="Chef Ejecutivo Sergio Zegarra preparando una creación gastronómica"
+              class="foto-chef img-fluid rounded shadow-lg"
+            />
+            <div class="tarjeta-chef p-4 rounded">
+              <p class="chef-etiqueta">Chef Ejecutivo</p>
+              <h3 class="chef-nombre">Sergio Zegarra</h3>
+              <p class="chef-biografia m-0">
+                Con más de 15 años de experiencia en cocina de autor, Sergio ha llevado la gastronomía arequipeña a escenarios internacionales, obteniendo reconocimientos por su creatividad y sabores auténticos.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section class="seccion-menu py-5" id="menu">
+      <div class="container py-lg-4">
+        <p class="etiqueta-seccion dorada text-center">Nuestro Menú</p>
+        <h2 class="titulo-seccion claro text-center mb-5">Sabores que cuentan historias</h2>
+
+        <!-- 3 columnas de Bootstrap con Cards de Menú -->
+        <div class="row row-cols-1 row-cols-md-3 g-4 cuadricula-menu-bootstrap">
+
+          <!-- Entradas -->
+          <div class="col">
+            <div class="categoria-menu h-100 p-4 border border-secondary-subtle">
+              <h3 class="titulo-categoria border-bottom pb-3 mb-4">
+                <i class="fa-solid fa-leaf text-dorado me-2" aria-hidden="true"></i> Entradas
+              </h3>
+              <div id="lista-entradas" class="lista-platos">
+                <!-- JS insertará aquí los platos de categoría "entrada" -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Platos Fuertes -->
+          <div class="col">
+            <div class="categoria-menu h-100 p-4 border border-secondary-subtle">
+              <h3 class="titulo-categoria border-bottom pb-3 mb-4">
+                <i class="fa-solid fa-utensils text-dorado me-2" aria-hidden="true"></i> Platos Fuertes
+              </h3>
+              <div id="lista-fondos" class="lista-platos">
+                <!-- JS insertará aquí los platos fuertes -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Postres -->
+          <div class="col">
+            <div class="categoria-menu h-100 p-4 border border-secondary-subtle">
+              <h3 class="titulo-categoria border-bottom pb-3 mb-4">
+                <i class="fa-solid fa-cake-candles text-dorado me-2" aria-hidden="true"></i> Postres
+              </h3>
+              <div id="lista-postres" class="lista-platos">
+                <!-- JS insertará aquí los postres -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botón descargar menú -->
+        <div class="text-center mt-5">
+          <a href="menu.html" class="btn-borde-dorado text-decoration-none">
+            <i class="fa-solid fa-book-open me-2"></i> Ver Menú Completo
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECCIÓN COMENTARIOS (TESTIMONIOS) -->
+    <section class="seccion-comentarios py-5" id="comentarios">
+      <div class="container py-lg-4">
+        <p class="etiqueta-seccion text-center">Nuestros Comensales</p>
+        <h2 class="titulo-seccion text-center mb-5">Lo que dicen de nosotros</h2>
+
+        <!-- Contenedor donde JS insertará las tarjetas -->
+        <div class="row g-4 justify-content-center" id="contenedor-comentarios">
+          <!-- Las tarjetas se generarán aquí dinámicamente -->
+        </div>
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section class="galeria py-5" id="galeria">
+      <div class="container py-lg-4">
+        <p class="etiqueta-seccion dorada text-center">Galería</p>
+        <h2 class="titulo-seccion claro text-center mb-5">Momentos que inspiran</h2>
+
+        <!-- FILA 1: VIDEO RESPONSIVO + TEXTO DE AREQUIPA -->
+        <div class="row g-3 mb-3">
+          <div class="col-lg-6">
+            <!-- Contenedor Responsivo para Iframe de Bootstrap -->
+            <div class="ratio ratio-16x9 rounded overflow-hidden shadow">
+              <iframe 
+                src="https://www.youtube-nocookie.com/embed/BIv-ciUqCKw?rel=0" 
+                title="Gastronomía y tradición de Arequipa"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="texto-galeria p-4 h-100 rounded d-flex flex-column justify-content-center border border-secondary-subtle">
+              <h3 class="titulo-texto-galeria">Arequipa: tradición que se reinventa</h3>
+              <p class="descripcion-texto-galeria">
+                Arequipa es tierra de volcanes, cultura y una rica tradición culinaria que nace en las picanterías, donde el rocoto, la papa nativa y el queso de cabra son los protagonistas.
+              </p>
+              <p class="descripcion-texto-galeria">
+                En Con Sabor a Perú, unificamos ese legado con técnicas contemporáneas, respetando la esencia de cada ingrediente y elevando los sabores de nuestra tierra a una experiencia sofisticada y única.
+              </p>
+              <div class="sello-galeria mt-2">
+                <span class="sello-texto">CON SABOR</span>
+                <span class="sello-subtexto">A AREQUIPA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FILA 2: GRID DE IMAGENES -->
+        <div class="cuadricula-galeria g-2">
+          <div class="item-galeria">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&q=80" alt="Plato gourmet presentación especial" />
+          </div>
+          <div class="item-galeria">
+            <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=500&q=80" alt="Cóctel artesanal de pisco" />
+          </div>
+          <div class="item-galeria alta">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=700&q=80" alt="Ambiente elegante del restaurante" />
+          </div>
+          <div class="item-galeria">
+            <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=500&q=80" alt="Ensalada fresca con ingredientes andinos" />
+          </div>
+          <div class="item-galeria">
+            <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=500&q=80" alt="Platazo gourmet de autor" />
+          </div>
+          <div class="item-galeria">
+            <img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=500&q=80" alt="Mesa servida para cena elegante" />
+          </div>
+          <div class="item-galeria">
+            <img src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9?w=500&q=80" alt="Postre artesanal peruano" />
+          </div>
+        </div>
+
+        <!-- Botón Ver más fotos -->
+        <div class="text-center mt-4">
+          <button class="btn-borde-dorado" onclick="alert('Próximamente más fotos')">
+            <i class="fa-solid fa-images me-2" aria-hidden="true"></i> VER MÁS FOTOS
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SECCIÓN DEJAR COMENTARIO -->
+  <section class="seccion-reservas position-relative py-5" id="dejar-comentario" style="background-image: url('https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=1400&q=80');">
+    <div class="container position-relative z-2 py-lg-4">
+      <div class="row g-5 align-items-center">
+        
+        <!-- Texto Izquierda -->
+        <div class="col-lg-5 text-white">
+          <p class="etiqueta-seccion dorada">Tu Opinión</p>
+          <h2 class="titulo-reservas mb-3">¿Qué te pareció tu experiencia?</h2>
+          <p class="subtitulo-reservas mb-2">Tu opinión nos ayuda a mejorar</p>
+          <p class="text-white-50 mt-4">Cuéntanos qué plato probaste y qué te pareció. Tu comentario será revisado y publicado muy pronto.</p>
+        </div>
+
+        <!-- Formulario Derecha -->
+        <div class="col-lg-7">
+          <div class="formulario-reservas p-4 p-md-5 rounded shadow">
+            <form id="formularioComentario">
+              
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="nombreComentario" class="form-label text-uppercase fw-bold text-secondary small">Nombre completo</label>
+                  <input type="text" class="form-control" id="nombreComentario" required placeholder="Ej: Juan Pérez" />
+                </div>
+                <div class="col-md-6">
+                  <label for="celularComentario" class="form-label text-uppercase fw-bold text-secondary small">Celular (No se mostrará)</label>
+                  <input type="tel" class="form-control" id="celularComentario" required placeholder="Ej: 987654321" />
+                </div>
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="platoComentario" class="form-label text-uppercase fw-bold text-secondary small">¿Qué plato probaste?</label>
+                  <!-- Este select se llenará mágicamente con JS -->
+                  <select class="form-control" id="platoComentario" required>
+                    <option value="">Cargando platos...</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label for="calificacionComentario" class="form-label text-uppercase fw-bold text-secondary small">Calificación</label>
+                  <select class="form-control" id="calificacionComentario" required>
+                    <option value="5">⭐⭐⭐⭐⭐ (Excelente)</option>
+                    <option value="4">⭐⭐⭐⭐ (Muy bueno)</option>
+                    <option value="3">⭐⭐⭐ (Regular)</option>
+                    <option value="2">⭐⭐ (Malo)</option>
+                    <option value="1">⭐ (Muy malo)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label for="textoComentario" class="form-label text-uppercase fw-bold text-secondary small">Tu comentario</label>
+                <textarea class="form-control" id="textoComentario" rows="4" required placeholder="Cuéntanos sobre tu experiencia..."></textarea>
+              </div>
+
+              <!-- Mensaje de éxito o error -->
+              <div id="mensaje-comentario" class="mensaje-formulario mb-3"></div>
+
+              <button type="submit" class="btn-dorado w-100 py-3">
+                <i class="fa-solid fa-paper-plane me-2"></i> Enviar Comentario
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+    <!-- CONTACTO -->
+    <section class="seccion-contacto py-5" id="contacto">
+      <div class="container py-lg-4">
+        <div class="row g-5">
+          <!-- Datos de Contacto -->
+          <div class="col-lg-5 info-contacto text-white">
+            <p class="etiqueta-seccion dorada">Ubicación y Contacto</p>
+            <h2 class="titulo-contacto mb-4">Visítanos en Arequipa</h2>
+            <ul class="lista-contacto list-unstyled mb-4">
+              <li class="mb-3"><i class="fa-solid fa-location-dot me-3 text-dorado" aria-hidden="true"></i> Calle Santa Catalina 208, Arequipa</li>
+              <li class="mb-3"><i class="fa-solid fa-phone me-3 text-dorado" aria-hidden="true"></i> +51 987 654 321</li>
+              <li class="mb-3"><i class="fa-solid fa-envelope me-3 text-dorado" aria-hidden="true"></i> reservas@consaboraperu.com</li>
+              <li class="mb-3">
+                <i class="fa-solid fa-clock me-3 text-dorado" aria-hidden="true"></i>
+                <div>
+                  Almuerzo: 12:30 – 16:00 pm<br/>
+                  <span>Cena: 19:00 – 23:00 pm</span>
+                </div>
+              </li>
+            </ul>
+
+            <div class="redes-sociales">
+              <p class="etiqueta-redes mb-2">Síguenos en redes</p>
+              <div class="iconos-redes d-flex gap-2">
+                <a href="#" class="icono-red" aria-label="Instagram de Con Sabor a Perú"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+                <a href="#" class="icono-red" aria-label="Facebook de Con Sabor a Perú"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+                <a href="#" class="icono-red" aria-label="WhatsApp de Con Sabor a Perú"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mapa -->
+          <div class="col-lg-7 mapa-contacto">
+            <div class="position-relative rounded overflow-hidden shadow">
+              <img src="img/mapa-consabor.jpg" alt="Mapa de ubicación de Con Sabor a Arequipa" class="imagen-mapa w-100" />
+              <div class="marcador-mapa p-3 rounded">
+                <i class="fa-solid fa-location-dot me-2 text-dark" aria-hidden="true"></i>
+                <span>Con Sabor a Perú<br/>Calle Santa Catalina 208</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PAGINA -->
+  <footer class="pie-pagina text-white">
+    <div class="container py-5">
+      <div class="row g-4">
+        <!-- Columna 1: Logo -->
+        <div class="col-lg-4 columna-pie">
+          <div class="logo-pie d-flex flex-column mb-3">
+            <span class="logo-pie-principal">CON SABOR</span>
+            <span class="logo-pie-secundario">A PERÚ</span>
+          </div>
+          <p class="descripcion-pie me-lg-3">
+            Cocina de autor que celebra la tradición peruana con creatividad y pasión desde Arequipa.
+          </p>
+        </div>
+
+        <!-- Columna 2: Enlaces Rápidos -->
+        <div class="col-lg-3 columna-pie">
+          <h4 class="titulo-columna-pie mb-3">Enlaces Rápidos</h4>
+          <ul class="enlaces-pie list-unstyled">
+            <li class="mb-2"><a href="#inicio" class="text-decoration-none">Inicio</a></li>
+            <li class="mb-2"><a href="#menu" class="text-decoration-none">Menú</a></li>
+            <li class="mb-2"><a href="#reservas" class="text-decoration-none">Reservaciones</a></li>
+            <li class="mb-2"><a href="#galeria" class="text-decoration-none">Galería</a></li>
+            <li class="mb-2"><a href="#contacto" class="text-decoration-none">Contacto</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna 3: Newsletter -->
+        <div class="col-lg-5 columna-pie">
+          <h4 class="titulo-columna-pie mb-3">Promociones</h4>
+          <p class="descripcion-newsletter mb-3">Recibe nuestras promociones especiales y novedades.</p>
+          
+          <form onsubmit="event.preventDefault(); alert('¡Suscripción registrada! (demo)');">
+            <div class="input-group mb-4">
+              <input type="email" placeholder="Tu email" class="form-control input-newsletter" required />
+              <button type="submit" class="btn-dorado boton-newsletter border-0">
+                Suscribirse
+              </button>
+            </div>
+          </form>
+
+          <div class="pagos-pie">
+            <p class="etiqueta-pagos mb-2">Aceptamos</p>
+            <div class="iconos-pagos d-flex gap-3 align-items-center">
+              <i class="fa-brands fa-cc-visa" title="Visa" aria-label="Tarjeta Visa"></i>
+              <i class="fa-brands fa-cc-mastercard" title="Mastercard" aria-label="Tarjeta Mastercard"></i>
+              <i class="fa-brands fa-cc-amex" title="American Express" aria-label="Tarjeta American Express"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub-footer -->
+    <div class="pie-inferior py-3 border-top border-secondary-subtle">
+      <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center small text-secondary">
+        <p class="m-0 mb-2 mb-md-0">© 2026 Con Sabor a Arequipa – Todos los derechos reservados</p>
+        <p class="m-0">Diseñado por <strong class="text-dorado">Gabriel Castillo Apaza</strong></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOOTSTRAP 5.3 JS BUNDLE CON POPPER -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- MI SCRIPT (VALIDACION DEL FORMULARIO) -->
+  <script src="script.js"></script>
+
+</body>
+</html>

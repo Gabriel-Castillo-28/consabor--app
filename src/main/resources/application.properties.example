@@ -1,0 +1,13 @@
+# ==========================================
+# CONFIGURACIÓN DE LA BASE DE DATOS
+# ==========================================
+spring.datasource.url=jdbc:mysql://localhost:3306/consabor_db?useSSL=false&serverTimezone=UTC
+spring.datasource.username=admin_consabor
+spring.datasource.password=TU_CONTRASEÑA_AQUI
+
+# ==========================================
+# CONFIGURACIÓN DE HIBERNATE / JPA
+# ==========================================
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.MySQLDialect
