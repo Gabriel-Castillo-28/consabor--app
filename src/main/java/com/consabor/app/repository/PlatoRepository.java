@@ -13,4 +13,7 @@ public interface PlatoRepository extends JpaRepository<Plato, Long> {
 
     // Para la página de Menú Completo (Todos los de una categoría o general)
     List<Plato> findByDisponibleTrue();
+
+    // Listar todos los platillos ordenados por ID descendente
+    List<Plato> findAllByOrderByIdDesc();
 }

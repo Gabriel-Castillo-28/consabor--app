@@ -1,0 +1,325 @@
+:root {
+    --bg-dark-base: #111111;
+    --bg-panel-dark: #161412;
+    --bg-input-dark: #1e1a17;
+    --border-gold: rgba(201, 168, 76, 0.45);
+    --border-subtle: #3b332b;
+    --gold-primary: #c9a84c;
+    --gold-bright: #e8c96a;
+    --gold-dark: #b8892a;
+    --text-light: #f5f0e8;
+    --text-muted-custom: #bdb3a6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html.admin-login-html,
+body.admin-login-body {
+    margin: 0;
+    padding: 0 !important;
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--bg-dark-base);
+    color: var(--text-light);
+    font-family: var(--fuente-texto, "Lato", sans-serif);
+    position: relative;
+}
+
+@media (min-width: 992px) {
+    html.admin-login-html,
+    body.admin-login-body {
+        height: 100vh;
+        overflow: hidden;
+    }
+}
+
+/* Fondo del hero con capa oscura similar a index.html */
+.hero-backdrop {
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(
+            95deg,
+            rgba(0, 0, 0, 0.62) 0%,
+            rgba(0, 0, 0, 0.52) 48%,
+            rgba(12, 12, 12, 0.86) 72%,
+            rgba(17, 17, 17, 0.96) 100%
+        ),
+        url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=85");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 0;
+}
+
+.login-shell {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    padding: 1.25rem 1rem 2.2rem;
+}
+
+@media (min-width: 992px) {
+    .login-shell {
+        height: 100vh;
+        padding-top: 0.5rem;
+        padding-bottom: 2.3rem;
+    }
+
+    /* Desplaza todo el bloque (texto + tarjeta) ~150px hacia la derecha */
+    .login-conjunto-row {
+        transform: translateX(150px);
+    }
+}
+
+/* Columna izquierda: misma escala y posición del hero en index.html */
+.hero-editorial-box {
+    max-width: 660px;
+}
+
+.hero-editorial-title {
+    font-family: var(--fuente-titulos, "Playfair Display", Georgia, serif);
+    font-size: clamp(2.5rem, 6vw, 4.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: #ffffff;
+}
+
+.hero-editorial-title .accent-italic {
+    font-style: italic;
+    color: var(--gold-bright);
+    display: block;
+}
+
+.hero-divider-gold {
+    width: 60px;
+    height: 2px;
+    background: var(--gold-primary);
+}
+
+.hero-editorial-subtitle {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1.25rem;
+    font-style: italic;
+    letter-spacing: 0.04em;
+    max-width: 520px;
+}
+
+.btn-back-site {
+    display: inline-block;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    background: transparent;
+    font-family: var(--fuente-texto, "Lato", sans-serif);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.85rem 2.1rem;
+    border-radius: 0;
+    transition: background 0.25s ease-in-out, color 0.25s ease-in-out;
+}
+
+.btn-back-site:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+}
+
+/* Tarjeta de login compacta */
+.admin-login-card {
+    width: 100%;
+    max-width: 410px;
+    background: linear-gradient(180deg, rgba(24, 21, 18, 0.96) 0%, rgba(15, 13, 11, 0.98) 100%);
+    border: 1px solid var(--border-gold);
+    border-radius: 44px 16px 16px 16px;
+    padding: 1.65rem 1.8rem;
+    box-shadow:
+        0 22px 55px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 rgba(232, 201, 106, 0.18);
+    position: relative;
+    overflow: hidden;
+}
+
+.admin-login-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(201, 168, 76, 0.035) 0px,
+        rgba(201, 168, 76, 0.035) 2px,
+        transparent 2px,
+        transparent 14px
+    );
+    pointer-events: none;
+}
+
+.admin-login-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.brand-heading {
+    font-family: var(--fuente-titulos, "Playfair Display", Georgia, serif);
+    letter-spacing: 0.08em;
+    color: #ffffff;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.brand-heading .brand-sub {
+    display: block;
+    font-size: 0.92rem;
+    letter-spacing: 0.18em;
+    color: var(--gold-primary);
+    margin-top: 0.2rem;
+}
+
+.access-label {
+    font-family: var(--fuente-texto, "Lato", sans-serif);
+    color: var(--text-light);
+    font-weight: 400;
+    font-size: 1.02rem;
+}
+
+.admin-login-card .form-label {
+    color: var(--text-muted-custom);
+    font-size: 0.82rem;
+    margin-bottom: 0.3rem;
+}
+
+.admin-login-card .input-group-text {
+    background-color: var(--bg-input-dark);
+    border: 1px solid var(--border-subtle);
+    border-right: none;
+    color: var(--gold-primary);
+    padding: 0.52rem 0.72rem;
+    border-radius: 0;
+}
+
+.admin-login-card .form-control {
+    background-color: var(--bg-input-dark);
+    border: 1px solid var(--border-subtle);
+    border-left: none;
+    color: var(--text-light);
+    padding: 0.55rem 0.78rem;
+    font-size: 0.9rem;
+    border-radius: 0;
+}
+
+.admin-login-card .form-control::placeholder {
+    color: #7c7369;
+}
+
+.admin-login-card .form-control:focus {
+    background-color: #231e1a;
+    border-color: var(--gold-primary);
+    color: #ffffff;
+    box-shadow: none;
+}
+
+.admin-login-card .input-group:focus-within .input-group-text,
+.admin-login-card .input-group:focus-within .form-control,
+.admin-login-card .input-group:focus-within .btn-eye-toggle {
+    border-color: var(--gold-primary);
+}
+
+.btn-eye-toggle {
+    background-color: var(--bg-input-dark);
+    border: 1px solid var(--border-subtle);
+    border-left: none;
+    color: var(--text-muted-custom);
+    padding: 0 0.72rem;
+    border-radius: 0;
+}
+
+.btn-eye-toggle:hover,
+.btn-eye-toggle:focus {
+    color: var(--gold-bright);
+    background-color: #231e1a;
+}
+
+.aux-link {
+    color: var(--text-muted-custom);
+    font-size: 0.78rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.aux-link:hover {
+    color: var(--gold-bright);
+}
+
+/* Estilo del botón alineado con el botón dorado del sitio principal */
+.btn-gold-submit {
+    display: inline-block;
+    background: var(--gold-primary);
+    color: var(--bg-dark-base);
+    font-family: var(--fuente-texto, "Lato", sans-serif);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.85rem 2.2rem;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    transition: background 0.25s ease-in-out, transform 0.2s ease;
+}
+
+.btn-gold-submit:hover:not(:disabled) {
+    background: var(--gold-bright);
+    color: var(--bg-dark-base);
+    transform: translateY(-2px);
+}
+
+.btn-gold-submit:disabled {
+    opacity: 0.75;
+}
+
+@media (min-width: 992px) {
+    .login-conjunto-row {
+        transform: translateX(-100px); /* o -100px si prefieres moverlo a la izquierda */
+    }
+}
+
+@media (max-width: 991.98px) {
+    .login-conjunto-row {
+        transform: none;
+    }
+}
+
+/* Ajuste específico para tabletas (768px a 991.98px) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    html.admin-login-html,
+    body.admin-login-body,
+    .login-shell {
+        min-height: 100vh;
+        height: auto;
+        overflow-x: hidden;
+    }
+
+    .hero-editorial-box {
+        text-align: center;
+        margin: 0 auto 0.5rem;
+        max-width: 540px;
+    }
+
+    .hero-divider-gold {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-editorial-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+        font-size: 1.05rem;
+    }
+
+    .admin-login-card {
+        max-width: 390px;
+        padding: 1.4rem 1.5rem;
+    }
+}

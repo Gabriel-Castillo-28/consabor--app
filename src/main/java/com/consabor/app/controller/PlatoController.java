@@ -14,14 +14,34 @@ public class PlatoController {
     @Autowired
     private PlatoService platoService;
 
+    @GetMapping
+    public List<Plato> listarTodosAdmin() {
+        return platoService.obtenerTodosParaAdmin();
+    }
+
     @GetMapping("/top/{categoria}")
     public List<Plato> listarTopPorCategoria(@PathVariable String categoria) {
         return platoService.obtenerTop4PorCategoria(categoria);
     }
 
-    // Endpoint para traer TODOS los platos disponibles
     @GetMapping("/todos")
     public List<Plato> listarTodos() {
         return platoService.obtenerTodosLosPlatos();
     }
+
+    @PostMapping
+    public Plato crear(@RequestBody Plato plato) {
+        return platoService.crearPlato(plato);
+    }
+
+    @PutMapping("/{id}")
+    public Plato actualizar(@PathVariable Long id, @RequestBody Plato plato) {
+        return platoService.actualizarPlato(id, plato);
+    }
+
+    @DeleteMapping("/{id}")
+    public void eliminar(@PathVariable Long id) {
+        platoService.eliminarPlato(id);
+    }
+
 }

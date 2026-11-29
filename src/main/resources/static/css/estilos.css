@@ -220,6 +220,27 @@ margin-top: 8px;
 }
 }
 
+.boton-nav-admin {
+  background: transparent;
+  color: var(--dorado) !important;
+  border: 1px solid rgba(201, 168, 76, 0.55);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.52rem 1.15rem;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.boton-nav-admin:hover {
+  background: var(--dorado);
+  border-color: var(--dorado);
+  color: var(--negro) !important;
+}
+
 /* ==========================================================================
 SECCIÓN HERO / PRINCIPAL
 ========================================================================== */

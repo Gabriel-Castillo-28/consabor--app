@@ -4,9 +4,9 @@ document.addEventListener("DOMContentLoaded", function() {
     cargarComentarios();
 });
 
-// ==========================================
-// CONEXIÓN CON SPRING BOOT (API REST)
-// ==========================================
+// ====================================================
+// CONEXIÓN CON SPRING BOOT (API REST) PLATOS DEL MENU
+// ====================================================
 
 function cargarPlatos() {
     // Hacemos 3 peticiones en paralelo usando Promise.all

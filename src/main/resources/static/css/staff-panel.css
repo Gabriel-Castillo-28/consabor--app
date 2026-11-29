@@ -1,0 +1,175 @@
+:root {
+    --sp-bg-dark: #111111;
+    --sp-card-bg: rgba(18, 16, 14, 0.86);
+    --sp-gold: #c9a84c;
+    --sp-gold-bright: #e8c96a;
+    --sp-border-gold: rgba(201, 168, 76, 0.45);
+    --sp-text-light: #f5f0e8;
+    --sp-text-muted: rgba(245, 240, 232, 0.8);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+.proximamente-card .proximamente-heading,
+h2.proximamente-heading,
+.staff-proximamente-card .staff-proximamente-heading,
+h2.staff-proximamente-heading {
+    font-family: var(--fuente-titulos, "Playfair Display", Georgia, serif);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 700;
+    font-style: italic;
+    color: var(--sp-gold-bright) !important;
+    line-height: 1.15;
+    margin-bottom: 0.75rem;
+}
+
+html.staff-proximamente-html,
+body.staff-proximamente-body {
+    margin: 0;
+    padding: 0 !important;
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--sp-bg-dark);
+    color: var(--sp-text-light);
+    font-family: var(--fuente-texto, "Lato", sans-serif);
+    overflow-x: hidden;
+    position: relative;
+}
+
+.staff-hero-backdrop {
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(
+            95deg,
+            rgba(0, 0, 0, 0.68) 0%,
+            rgba(0, 0, 0, 0.54) 52%,
+            rgba(12, 12, 12, 0.84) 100%
+        ),
+        url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=85");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 0;
+}
+.staff-hero-shell {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    padding: 2.5rem 1rem;
+}
+
+.staff-hero-box {
+    max-width: 680px;
+}
+
+.staff-brand-tag {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sp-gold);
+    margin-bottom: 0.65rem;
+}
+
+.staff-hero-title {
+    font-family: var(--fuente-titulos, "Playfair Display", Georgia, serif);
+    font-size: clamp(2.5rem, 6vw, 4.3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: #ffffff;
+}
+
+.staff-hero-title .accent-italic {
+    font-style: italic;
+    color: var(--sp-gold-bright);
+    display: block;
+}
+
+.staff-hero-divider {
+    width: 60px;
+    height: 2px;
+    background-color: var(--sp-gold);
+}
+
+.staff-hero-subtitle {
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 1.25rem;
+    font-style: italic;
+    letter-spacing: 0.04em;
+    max-width: 520px;
+}
+
+.btn-staff-principal {
+    display: inline-block;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    background: transparent;
+    font-family: var(--fuente-texto, "Lato", sans-serif);
+    font-weight: 700;
+    font-size: 0.84rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.82rem 2.1rem;
+    border-radius: 0;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.btn-staff-principal:hover {
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+}
+
+.staff-proximamente-card {
+    background: var(--sp-card-bg);
+    border: 1px solid var(--sp-border-gold);
+    border-radius: 36px 12px 12px 12px;
+    padding: 2rem 1.85rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(6px);
+}
+
+.staff-proximamente-kicker {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sp-gold);
+    margin-bottom: 0.4rem;
+}
+
+.staff-proximamente-heading {
+    font-family: var(--fuente-titulos, "Playfair Display", Georgia, serif);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 700;
+    font-style: italic;
+    color: var(--sp-gold-bright);
+    line-height: 1.15;
+    margin-bottom: 0.75rem;
+}
+
+.staff-proximamente-line {
+    width: 48px;
+    height: 2px;
+    background-color: var(--sp-gold);
+    margin-bottom: 0.9rem;
+}
+
+.staff-proximamente-copy {
+    color: var(--sp-text-muted);
+    font-size: 0.98rem;
+    line-height: 1.55;
+}
+
+@media (max-width: 991.98px) {
+    .staff-proximamente-card {
+        border-radius: 16px;
+        padding: 1.5rem 1.35rem;
+    }
+}
