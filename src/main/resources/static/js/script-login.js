@@ -138,11 +138,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
 function resolverRolPrincipal(datos) {
     const listaRoles = Array.isArray(datos?.roles)
-        ? datos.roles.map((r) => String(r).replace(/^ROLE_/i, "").trim().toUpperCase()).filter(Boolean)
+        ? datos.roles
+            .map((r) => String(r).replace(/^ROLE_/i, "").trim().toUpperCase())
+            .filter(Boolean)
         : [];
 
-    if (listaRoles.includes("ADMIN_PRINCIPAL")) return "ADMIN_PRINCIPAL";
-    if (listaRoles.includes("ADMIN_OPERATIVO")) return "ADMIN_OPERATIVO";
+    if (listaRoles.includes("ADMIN")) return "ADMIN";
     if (listaRoles.includes("STAFF")) return "STAFF";
     if (listaRoles.length > 0) return listaRoles[0];
 
@@ -154,8 +155,8 @@ function resolverRolPrincipal(datos) {
 }
 
 function obtenerRutaPorRol(rol) {
-    const rolNormalizado = String(rol || "").toUpperCase();
-    return rolNormalizado === "ADMIN_PRINCIPAL" ? ADMIN_PANEL_URL : STAFF_PANEL_URL;
+    const rolNormalizado = String(rol || "").trim().toUpperCase();
+    return rolNormalizado === "ADMIN" ? ADMIN_PANEL_URL : STAFF_PANEL_URL;
 }
 
 function leerSesionActiva() {
