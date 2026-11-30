@@ -186,11 +186,24 @@
                  ========================================================= -->
             <section id="seccion-comentarios" class="panel-section">
                 <div class="section-header-row">
-                    <h2 class="section-heading mb-0">Comentarios</h2>
+                    <div>
+                        <h2 class="section-heading mb-2">Comentarios</h2>
+                        <div class="ofertas-tabs" role="tablist" aria-label="Estados de comentarios">
+                            <button type="button" class="oferta-tab-btn comentario-tab-btn is-active" data-comentario-tab="pendiente">
+                                Pendientes
+                            </button>
+                            <button type="button" class="oferta-tab-btn comentario-tab-btn" data-comentario-tab="aprobado">
+                                Aprobados
+                            </button>
+                            <button type="button" class="oferta-tab-btn comentario-tab-btn" data-comentario-tab="rechazado">
+                                Rechazados
+                            </button>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="panel-card">
-                    <h3 class="sub-card-title">Moderación de Reseñas Pendientes</h3>
+                    <h3 class="sub-card-title" id="tituloSeccionComentarios">Moderación de Reseñas Pendientes</h3>
 
                     <div class="table-responsive">
                         <table class="table panel-table comentarios-table align-middle mb-0">
@@ -263,56 +276,78 @@
     </div>
 
     <!-- =========================================================
-         MODAL CREAR / EDITAR PLATILLO
+         MODAL CREAR / EDITAR USUARIO Y ROL
          ========================================================= -->
-    <div class="modal fade" id="modalPlatillo" tabindex="-1" aria-labelledby="modalPlatilloLabel" aria-hidden="true">
+    <div class="modal fade" id="modalUsuario" tabindex="-1" aria-labelledby="modalUsuarioLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content panel-modal">
                 <div class="modal-header">
-                    <h5 class="modal-title" id="modalPlatilloLabel">Nuevo Platillo</h5>
+                    <h5 class="modal-title" id="modalUsuarioLabel">Nuevo Usuario</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
-                <form id="formPlatillo">
+                <form id="formUsuario">
                     <div class="modal-body">
-                        <input type="hidden" id="platilloId" />
+                        <input type="hidden" id="usuarioId" />
                         <div class="mb-3">
-                            <label for="platilloCodigo" class="form-label">Código / ID</label>
-                            <input type="text" class="form-control panel-input" id="platilloCodigo" placeholder="#P060" required />
+                            <label for="usuarioNombre" class="form-label">Nombre completo</label>
+                            <input type="text" class="form-control panel-input" id="usuarioNombre" placeholder="Ej. Lucía Paredes" required />
                         </div>
                         <div class="mb-3">
-                            <label for="platilloNombre" class="form-label">Nombre del Platillo</label>
-                            <input type="text" class="form-control panel-input" id="platilloNombre" placeholder="Ej. Cauche de Queso" required />
+                            <label for="usuarioEmail" class="form-label">Correo electrónico</label>
+                            <input type="email" class="form-control panel-input" id="usuarioEmail" placeholder="lucia@consabor.pe" required />
                         </div>
                         <div class="mb-3">
-                            <label for="platilloDescripcion" class="form-label">Descripción</label>
-                            <textarea class="form-control panel-input" id="platilloDescripcion" rows="2" placeholder="Ej. Pulpo a la parrilla, anticuchera de ají panca, papa nativa"></textarea>
+                            <label for="usuarioPassword" class="form-label">Contraseña del usuario</label>
+                            <div class="input-group">
+                                <input
+                                    type="password"
+                                    class="form-control panel-input"
+                                    id="usuarioPassword"
+                                    placeholder="Déjala vacía al editar para conservar la actual"
+                                />
+                                <button
+                                    type="button"
+                                    class="btn btn-outline-secondary btn-toggle-pass"
+                                    data-toggle-password="usuarioPassword"
+                                    aria-label="Mostrar u ocultar contraseña"
+                                    title="Mostrar / ocultar contraseña"
+                                >
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+                            </div>
                         </div>
                         <div class="row g-3 mb-3">
                             <div class="col-sm-6">
-                                <label for="platilloCategoria" class="form-label">Categoría</label>
-                                <select id="platilloCategoria" class="form-select panel-select w-100" required>
-                                    <option value="entrada">Entradas</option>
-                                    <option value="fondo">Platos de Fondo</option>
-                                    <option value="postre">Postres</option>
-                                    <option value="bebida">Bebidas</option>
+                                <label for="usuarioRol" class="form-label">Rol</label>
+                                <select id="usuarioRol" class="form-select panel-select w-100" required>
+                                    <option value="ADMIN">ADMIN (Acceso completo)</option>
+                                    <option value="STAFF">STAFF (Privilegios limitados)</option>
                                 </select>
                             </div>
                             <div class="col-sm-6">
-                                <label for="platilloPrecio" class="form-label">Precio (S/.)</label>
-                                <input type="number" step="0.50" min="0" class="form-control panel-input" id="platilloPrecio" placeholder="32.00" required />
+                                <label for="usuarioEstado" class="form-label">Estado</label>
+                                <select id="usuarioEstado" class="form-select panel-select w-100">
+                                    <option value="Activo">Activo</option>
+                                    <option value="Inactivo">Inactivo</option>
+                                </select>
                             </div>
                         </div>
-                        <div class="mb-0">
-                            <label for="platilloEstado" class="form-label">Estado</label>
-                            <select id="platilloEstado" class="form-select panel-select w-100">
-                                <option value="Activo">Activo</option>
-                                <option value="Inactivo">Inactivo</option>
-                            </select>
+                        <div class="mb-0 pt-2 border-top">
+                            <label for="adminConfirmPassword" class="form-label fw-bold">
+                                Tu contraseña de administrador <span class="text-danger">*</span>
+                            </label>
+                            <input
+                                type="password"
+                                class="form-control panel-input"
+                                id="adminConfirmPassword"
+                                placeholder="Ingresa tu contraseña para autorizar el cambio"
+                                required
+                            />
                         </div>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn-secondary-soft" data-bs-dismiss="modal">Cancelar</button>
-                        <button type="submit" class="btn-gold-action">Guardar Platillo</button>
+                        <button type="submit" class="btn-gold-action">Guardar Usuario</button>
                     </div>
                 </form>
             </div>
@@ -332,22 +367,78 @@
                 <form id="formOferta">
                     <div class="modal-body">
                         <input type="hidden" id="ofertaId" />
+
                         <div class="mb-3">
                             <label for="ofertaTitulo" class="form-label">Título de la Promoción</label>
-                            <input type="text" class="form-control panel-input" id="ofertaTitulo" placeholder="Promoción: Menú Ejecutivo Criollo" required />
+                            <input
+                                type="text"
+                                maxlength="100"
+                                class="form-control panel-input"
+                                id="ofertaTitulo"
+                                placeholder="Ej. Promoción: Menú Ejecutivo Criollo"
+                                required
+                            />
                         </div>
-                        <div class="row g-3">
-                            <div class="col-sm-6">
-                                <label for="ofertaVigencia" class="form-label">Válido hasta</label>
-                                <input type="text" class="form-control panel-input" id="ofertaVigencia" placeholder="30/06/2026" required />
-                            </div>
-                            <div class="col-sm-6">
-                                <label for="ofertaEstado" class="form-label">Estado</label>
-                                <select id="ofertaEstado" class="form-select panel-select w-100">
-                                    <option value="ACTIVA">Activa</option>
-                                    <option value="VENCIDA">Vencida</option>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-sm-7">
+                                <label for="ofertaPlatoId" class="form-label">Platillo Asociado</label>
+                                <select id="ofertaPlatoId" class="form-select panel-select w-100" required>
+                                    <option value="">Selecciona un platillo...</option>
                                 </select>
                             </div>
+                            <div class="col-sm-5">
+                                <label for="ofertaPrecio" class="form-label">Precio Oferta (S/.)</label>
+                                <input
+                                    type="number"
+                                    step="0.50"
+                                    min="0"
+                                    class="form-control panel-input"
+                                    id="ofertaPrecio"
+                                    placeholder="45.00"
+                                    required
+                                />
+                            </div>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-sm-6">
+                                <label for="ofertaFechaInicio" class="form-label">Fecha de Inicio</label>
+                                <input
+                                    type="date"
+                                    class="form-control panel-input"
+                                    id="ofertaFechaInicio"
+                                    required
+                                />
+                            </div>
+                            <div class="col-sm-6">
+                                <label for="ofertaFechaFin" class="form-label">Válido hasta (Fecha Fin)</label>
+                                <input
+                                    type="date"
+                                    class="form-control panel-input"
+                                    id="ofertaFechaFin"
+                                    required
+                                />
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="ofertaEstado" class="form-label">Estado</label>
+                            <select id="ofertaEstado" class="form-select panel-select w-100">
+                                <option value="ACTIVA">Activa</option>
+                                <option value="VENCIDA">Vencida</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-0">
+                            <label for="ofertaDescripcion" class="form-label">Descripción</label>
+                            <textarea
+                                maxlength="255"
+                                rows="2"
+                                class="form-control panel-input"
+                                id="ofertaDescripcion"
+                                placeholder="Detalles o condiciones de la promoción..."
+                            ></textarea>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -381,8 +472,26 @@
                             <input type="email" class="form-control panel-input" id="usuarioEmail" placeholder="lucia@consabor.pe" required />
                         </div>
                         <div class="mb-3">
-                            <label for="usuarioPassword" class="form-label">Contraseña</label>
-                            <input type="password" class="form-control panel-input" id="usuarioPassword" placeholder="Déjala vacía al editar para conservar la actual" />
+                            <div class="mb-3">
+                                <label for="usuarioPassword" class="form-label">Contraseña del usuario</label>
+                                <div class="input-group">
+                                    <input
+                                        type="password"
+                                        class="form-control panel-input"
+                                        id="usuarioPassword"
+                                        placeholder="Déjala vacía al editar para conservar la actual"
+                                    />
+                                    <button
+                                        type="button"
+                                        class="btn btn-outline-secondary"
+                                        data-toggle-password="usuarioPassword"
+                                        aria-label="Mostrar u ocultar contraseña"
+                                        title="Mostrar / ocultar contraseña"
+                                    >
+                                        <i class="fa-regular fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                         <div class="row g-3">
                             <div class="col-sm-6">

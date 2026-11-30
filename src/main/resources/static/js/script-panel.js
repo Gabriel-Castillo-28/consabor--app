@@ -10,22 +10,13 @@ const API_ENDPOINTS = {
 
 let estadoPanel = {
     platillos: [],
-    ofertas: [
-        { id: 1, titulo: "Promoción: Menú Ejecutivo Criollo", vigencia: "30/06/2026", estado: "ACTIVA" },
-        { id: 2, titulo: "Oferta: 2x1 Pisco Sour", vigencia: "15/06/2026", estado: "ACTIVA" },
-        { id: 3, titulo: "Especial Domingo Familiar", vigencia: "10/04/2026", estado: "VENCIDA" }
-    ],
-    comentarios: [
-        { id: 1, fecha: "12/05/2026", cliente: "Ana López", estrellas: 5, texto: "¡El Rocoto Relleno es espectacular! Un sabor único..." },
-        { id: 2, fecha: "13/05/2026", cliente: "Carlos Dávila", estrellas: 4, texto: "El Adobo estuvo bien, pero el servicio fue algo lento." }
-    ],
-    usuarios: [
-        { id: 1, nombre: "Administrador Principal", email: "admin@consabor.pe", rol: "ADMIN", estado: "Activo" },
-        { id: 2, nombre: "Encargado de Turno", email: "staff@consabor.pe", rol: "STAFF", estado: "Activo" }
-    ],
+    ofertas: [],
+    comentarios: [],
+    usuarios: [],
     filtroTextoPlatillo: "",
     filtroCategoriaPlatillo: "TODAS",
     pestanaOfertaActiva: "ACTIVA",
+    pestanaComentarioActiva: "pendiente",
     filtroTextoUsuario: "",
     filtroRolUsuario: "TODOS"
 };
@@ -35,13 +26,13 @@ let modalOfertaInstancia = null;
 let modalUsuarioInstancia = null;
 
 document.addEventListener("DOMContentLoaded", async () => {
+    await cargarPlatillosDesdeBackend();
+    await cargarOfertasDesdeBackend();
+    await cargarComentariosDesdeBackend();
+    await cargarUsuariosDesdeBackend();
     verificarSesionYMostrarUsuario();
     inicializarModales();
     configurarNavegacionYEventos();
-    renderizarOfertas();
-    renderizarComentarios();
-    renderizarUsuarios();
-    await cargarPlatillosDesdeBackend();
 });
 
 function verificarSesionYMostrarUsuario() {
@@ -90,13 +81,21 @@ function configurarNavegacionYEventos() {
         });
     }
 
-    document.querySelectorAll('.sidebar-nav a[data-nav-section]').forEach((enlace) => {
-        enlace.addEventListener("click", () => {
-            document.querySelectorAll('.sidebar-nav .nav-item-btn').forEach((item) => {
-                item.classList.remove("is-active");
-            });
-            enlace.classList.add("is-active");
-            if (sidebar) sidebar.classList.remove("is-open");
+    // Alternar visibilidad de campos de contraseña (ojito)
+    document.querySelectorAll("[data-toggle-password]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const inputId = btn.dataset.togglePassword;
+            const input = document.getElementById(inputId);
+            const icon = btn.querySelector("i");
+            if (!input) return;
+
+            const esOculto = input.type === "password";
+            input.type = esOculto ? "text" : "password";
+
+            if (icon) {
+                icon.classList.toggle("fa-eye", !esOculto);
+                icon.classList.toggle("fa-eye-slash", esOculto);
+            }
         });
     });
 
@@ -120,19 +119,33 @@ function configurarNavegacionYEventos() {
     const formPlatillo = document.getElementById("formPlatillo");
     if (formPlatillo) formPlatillo.addEventListener("submit", guardarPlatillo);
 
-    // Ofertas
-    document.querySelectorAll(".oferta-tab-btn").forEach((tab) => {
+    // Ofertas (solo pestañas de la sección de ofertas)
+    document.querySelectorAll('#seccion-ofertas .oferta-tab-btn[data-oferta-tab]').forEach((tab) => {
         tab.addEventListener("click", () => {
-            document.querySelectorAll(".oferta-tab-btn").forEach((t) => t.classList.remove("is-active"));
+            document.querySelectorAll('#seccion-ofertas .oferta-tab-btn[data-oferta-tab]').forEach((t) => {
+                t.classList.remove("is-active");
+            });
             tab.classList.add("is-active");
             estadoPanel.pestanaOfertaActiva = tab.dataset.ofertaTab;
             renderizarOfertas();
         });
     });
+
     const btnNuevaOferta = document.getElementById("btnAbrirModalOferta");
     if (btnNuevaOferta) btnNuevaOferta.addEventListener("click", () => abrirModalOferta());
     const formOferta = document.getElementById("formOferta");
     if (formOferta) formOferta.addEventListener("submit", guardarOferta);
+
+    // Comentarios (3 pestañas: pendiente, aprobado, rechazado)
+    document.querySelectorAll(".comentario-tab-btn").forEach((tab) => {
+        tab.addEventListener("click", async () => {
+            document.querySelectorAll(".comentario-tab-btn").forEach((t) => t.classList.remove("is-active"));
+            tab.classList.add("is-active");
+            estadoPanel.pestanaComentarioActiva = tab.dataset.comentarioTab;
+            actualizarTituloComentarios();
+            await cargarComentariosDesdeBackend();
+        });
+    });
 
     // Usuarios y Roles
     const inputBuscarUsuario = document.getElementById("inputBuscarUsuario");
@@ -198,7 +211,7 @@ async function cargarPlatillosDesdeBackend() {
     if (tbody) {
         tbody.innerHTML = `
             <tr>
-                <td colspan="6" class="text-center text-muted py-4">
+                <td colspan="7" class="text-center text-muted py-4">
                     Cargando platillos desde la base de datos...
                 </td>
             </tr>`;
@@ -328,8 +341,6 @@ async function guardarPlatillo(event) {
         ? estadoPanel.platillos.find((item) => item.id === Number(idVal))
         : null;
 
-    // Al editar: si el usuario no escribió nada y antes tenía descripción, conserva la anterior;
-    // si modificó el texto, envía el nuevo valor.
     const descripcionFinal = esEdicion
         ? (descripcionInput !== "" ? descripcionInput : (platoOriginal?.descripcion || ""))
         : descripcionInput;
@@ -373,6 +384,14 @@ async function guardarPlatillo(event) {
 }
 
 async function eliminarPlatillo(id) {
+    const plato = estadoPanel.platillos.find((item) => item.id === id);
+    const nombrePlato = plato?.nombre ? `"${plato.nombre}"` : `el platillo #${id}`;
+
+    const confirmado = window.confirm(
+        `¿Estás seguro de que deseas eliminar ${nombrePlato}? Esta acción no se puede deshacer.`
+    );
+    if (!confirmado) return;
+
     try {
         const resp = await fetch(`${API_ENDPOINTS.platillos}/${id}`, {
             method: "DELETE",
@@ -395,8 +414,97 @@ async function eliminarPlatillo(id) {
 }
 
 /* =========================================================
-   OFERTAS
+   OFERTAS (CONECTADO A /api/ofertas)
    ========================================================= */
+function formatearFechaISOaPeru(fechaIso) {
+    if (!fechaIso) return "";
+    const soloFecha = String(fechaIso).slice(0, 10);
+    const partes = soloFecha.split("-");
+    if (partes.length !== 3) return fechaIso;
+    const [anio, mes, dia] = partes;
+    return `${dia}/${mes}/${anio}`;
+}
+
+function obtenerHoyISO() {
+    const hoy = new Date();
+    const y = hoy.getFullYear();
+    const m = String(hoy.getMonth() + 1).padStart(2, "0");
+    const d = String(hoy.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+}
+
+function normalizarOfertaBackend(oferta) {
+    const fechaInicioIso = oferta.fechaInicio ? String(oferta.fechaInicio).slice(0, 10) : "";
+    const fechaFinIso = oferta.fechaFin ? String(oferta.fechaFin).slice(0, 10) : "";
+    const estaActivaFlag = Boolean(oferta.activa);
+    const estaVencidaPorFecha = fechaFinIso ? fechaFinIso < obtenerHoyISO() : false;
+    const estadoCalculado = (estaActivaFlag && !estaVencidaPorFecha) ? "ACTIVA" : "VENCIDA";
+
+    const platoObj = oferta.plato && typeof oferta.plato === "object" ? oferta.plato : null;
+    const platoId = platoObj?.id ?? oferta.platoId ?? "";
+    const platoNombre = platoObj?.nombre ?? "";
+
+    return {
+        id: oferta.id,
+        titulo: oferta.titulo || "",
+        descripcion: oferta.descripcion || "",
+        precioOferta: Number(oferta.precioOferta ?? 0),
+        platoId: platoId !== "" ? Number(platoId) : "",
+        platoNombre,
+        fechaInicio: fechaInicioIso,
+        fechaFin: fechaFinIso,
+        vigenciaFormateada: formatearFechaISOaPeru(fechaFinIso),
+        activa: estaActivaFlag,
+        estado: estadoCalculado
+    };
+}
+
+async function cargarOfertasDesdeBackend() {
+    const contenedor = document.getElementById("contenedorOfertas");
+    if (contenedor) {
+        contenedor.innerHTML = `
+            <div class="col-12">
+                <div class="oferta-card-item text-muted small">
+                    Cargando ofertas desde la base de datos...
+                </div>
+            </div>`;
+    }
+
+    try {
+        const resp = await fetch(API_ENDPOINTS.ofertas, {
+            credentials: "include",
+            headers: { "Accept": "application/json" }
+        });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        estadoPanel.ofertas = Array.isArray(data) ? data.map(normalizarOfertaBackend) : [];
+        renderizarOfertas();
+    } catch (err) {
+        console.error("Error cargando ofertas:", err);
+        estadoPanel.ofertas = [];
+        renderizarOfertas();
+        mostrarAlertaGlobal("No se pudieron cargar las ofertas desde el servidor.", "danger");
+    }
+}
+
+function poblarSelectPlatillosOferta(platoIdSeleccionado = "") {
+    const select = document.getElementById("ofertaPlatoId");
+    if (!select) return;
+
+    const opciones = [`<option value="">Selecciona un platillo...</option>`];
+    estadoPanel.platillos.forEach((plato) => {
+        const precioTxt = `S/. ${Number(plato.precio).toFixed(2)}`;
+        opciones.push(
+            `<option value="${escaparHtml(plato.id)}">${escaparHtml(plato.nombre)} (${precioTxt})</option>`
+        );
+    });
+
+    select.innerHTML = opciones.join("");
+    if (platoIdSeleccionado !== "" && platoIdSeleccionado !== null && platoIdSeleccionado !== undefined) {
+        select.value = String(platoIdSeleccionado);
+    }
+}
+
 function renderizarOfertas() {
     const contenedor = document.getElementById("contenedorOfertas");
     if (!contenedor) return;
@@ -413,20 +521,28 @@ function renderizarOfertas() {
         return;
     }
 
-    contenedor.innerHTML = lista.map((oferta) => `
-        <div class="col-12 col-md-6">
-            <div class="oferta-card-item">
-                <div class="oferta-card-title">${escaparHtml(oferta.titulo)}</div>
-                <div class="oferta-card-meta">
-                    <span>Válido hasta: ${escaparHtml(oferta.vigencia)}</span>
-                    <div class="d-flex gap-1">
-                        <button type="button" class="btn-tabla-editar" onclick="abrirModalOferta(${oferta.id})">Editar</button>
-                        <button type="button" class="btn-tabla-eliminar" onclick="eliminarOferta(${oferta.id})">Eliminar</button>
+    contenedor.innerHTML = lista.map((oferta) => {
+        const precioTexto = `S/. ${Number(oferta.precioOferta).toFixed(2)}`;
+        const vigenciaTexto = oferta.vigenciaFormateada
+            ? `Válido hasta: ${oferta.vigenciaFormateada}`
+            : "Sin fecha límite";
+
+        return `
+            <div class="col-12 col-md-6">
+                <div class="oferta-card-item">
+                    <div class="oferta-card-title">${escaparHtml(oferta.titulo)}</div>
+                    <div class="oferta-card-precio">${precioTexto}</div>
+                    <div class="oferta-card-meta">
+                        <span>${escaparHtml(vigenciaTexto)}</span>
+                        <div class="d-flex gap-1">
+                            <button type="button" class="btn-tabla-editar" onclick="abrirModalOferta(${oferta.id})">Editar</button>
+                            <button type="button" class="btn-tabla-eliminar" onclick="eliminarOferta(${oferta.id})">Eliminar</button>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    `).join("");
+        `;
+    }).join("");
 }
 
 function abrirModalOferta(id = null) {
@@ -441,63 +557,230 @@ function abrirModalOferta(id = null) {
         tituloModal.textContent = "Editar Oferta";
         document.getElementById("ofertaId").value = oferta.id;
         document.getElementById("ofertaTitulo").value = oferta.titulo;
-        document.getElementById("ofertaVigencia").value = oferta.vigencia;
+        poblarSelectPlatillosOferta(oferta.platoId);
+        document.getElementById("ofertaPrecio").value = oferta.precioOferta;
+        document.getElementById("ofertaFechaInicio").value = oferta.fechaInicio;
+        document.getElementById("ofertaFechaFin").value = oferta.fechaFin;
         document.getElementById("ofertaEstado").value = oferta.estado;
+        document.getElementById("ofertaDescripcion").value = oferta.descripcion || "";
     } else {
         tituloModal.textContent = "Nueva Oferta";
+        poblarSelectPlatillosOferta("");
+        const hoy = obtenerHoyISO();
+        document.getElementById("ofertaFechaInicio").value = hoy;
+        document.getElementById("ofertaFechaFin").value = hoy;
         document.getElementById("ofertaEstado").value = estadoPanel.pestanaOfertaActiva;
+        document.getElementById("ofertaDescripcion").value = "";
     }
 
     if (modalOfertaInstancia) modalOfertaInstancia.show();
 }
 
-function guardarOferta(event) {
+async function guardarOferta(event) {
     event.preventDefault();
     const idVal = document.getElementById("ofertaId").value;
     const titulo = document.getElementById("ofertaTitulo").value.trim();
-    const vigencia = document.getElementById("ofertaVigencia").value.trim();
+    const platoId = Number(document.getElementById("ofertaPlatoId").value);
+    const precioOferta = parseFloat(document.getElementById("ofertaPrecio").value);
+    const fechaInicio = document.getElementById("ofertaFechaInicio").value;
+    const fechaFin = document.getElementById("ofertaFechaFin").value;
     const estado = document.getElementById("ofertaEstado").value;
+    const descripcion = document.getElementById("ofertaDescripcion").value.trim();
 
-    if (!titulo || !vigencia) return;
-
-    if (idVal) {
-        const idNum = Number(idVal);
-        estadoPanel.ofertas = estadoPanel.ofertas.map((of) =>
-            of.id === idNum ? { ...of, titulo, vigencia, estado } : of
-        );
-        mostrarAlertaGlobal("Oferta actualizada.", "success");
-    } else {
-        estadoPanel.ofertas.push({ id: Date.now(), titulo, vigencia, estado });
-        mostrarAlertaGlobal("Oferta creada.", "success");
+    if (!titulo || !platoId || Number.isNaN(precioOferta) || precioOferta < 0 || !fechaInicio || !fechaFin) {
+        mostrarAlertaGlobal("Completa todos los campos obligatorios de la oferta.", "warning");
+        return;
     }
 
-    estadoPanel.pestanaOfertaActiva = estado;
-    document.querySelectorAll(".oferta-tab-btn").forEach((tab) => {
-        tab.classList.toggle("is-active", tab.dataset.ofertaTab === estado);
-    });
+    if (fechaFin < fechaInicio) {
+        mostrarAlertaGlobal("La fecha de fin no puede ser menor que la fecha de inicio.", "warning");
+        return;
+    }
 
-    renderizarOfertas();
-    if (modalOfertaInstancia) modalOfertaInstancia.hide();
+    const esEdicion = Boolean(idVal);
+    const payload = {
+        titulo,
+        descripcion: descripcion || null,
+        precioOferta,
+        plato: { id: platoId },
+        fechaInicio,
+        fechaFin,
+        activa: estado === "ACTIVA"
+    };
+
+    const url = esEdicion ? `${API_ENDPOINTS.ofertas}/${Number(idVal)}` : API_ENDPOINTS.ofertas;
+    const method = esEdicion ? "PUT" : "POST";
+
+    try {
+        const resp = await fetch(url, {
+            method,
+            credentials: "include",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify(payload)
+        });
+
+        if (!resp.ok) {
+            const errJson = await resp.json().catch(() => null);
+            throw new Error(errJson?.error || `HTTP ${resp.status}`);
+        }
+
+        await cargarOfertasDesdeBackend();
+
+        const pestanaDestino = (estado === "ACTIVA" && fechaFin >= obtenerHoyISO()) ? "ACTIVA" : "VENCIDA";
+        estadoPanel.pestanaOfertaActiva = pestanaDestino;
+        document.querySelectorAll(".oferta-tab-btn").forEach((tab) => {
+            tab.classList.toggle("is-active", tab.dataset.ofertaTab === pestanaDestino);
+        });
+        renderizarOfertas();
+
+        mostrarAlertaGlobal(
+            esEdicion ? "Oferta actualizada correctamente." : "Oferta creada correctamente.",
+            "success"
+        );
+        if (modalOfertaInstancia) modalOfertaInstancia.hide();
+    } catch (err) {
+        console.error("Error guardando oferta:", err);
+        mostrarAlertaGlobal(err.message || "No se pudo guardar la oferta.", "danger");
+    }
 }
 
-function eliminarOferta(id) {
-    estadoPanel.ofertas = estadoPanel.ofertas.filter((of) => of.id !== id);
-    renderizarOfertas();
-    mostrarAlertaGlobal("Oferta eliminada.", "warning");
+async function eliminarOferta(id) {
+    const oferta = estadoPanel.ofertas.find((item) => item.id === id);
+    const tituloOferta = oferta?.titulo ? `"${oferta.titulo}"` : `la oferta #${id}`;
+
+    const confirmado = window.confirm(
+        `¿Estás seguro de que deseas eliminar ${tituloOferta}? Esta acción no se puede deshacer.`
+    );
+    if (!confirmado) return;
+
+    try {
+        const resp = await fetch(`${API_ENDPOINTS.ofertas}/${id}`, {
+            method: "DELETE",
+            credentials: "include"
+        });
+        if (!resp.ok) {
+            const errJson = await resp.json().catch(() => null);
+            throw new Error(errJson?.error || `HTTP ${resp.status}`);
+        }
+
+        await cargarOfertasDesdeBackend();
+        mostrarAlertaGlobal("Oferta eliminada.", "warning");
+    } catch (err) {
+        console.error("Error eliminando oferta:", err);
+        mostrarAlertaGlobal(err.message || "No se pudo eliminar la oferta.", "danger");
+    }
 }
 
 /* =========================================================
-   COMENTARIOS
+   COMENTARIOS (CONECTADO A /api/comentarios)
    ========================================================= */
+function formatearFechaComentario(fechaRaw) {
+    if (!fechaRaw) return "—";
+    const fechaObj = new Date(fechaRaw);
+    if (Number.isNaN(fechaObj.getTime())) {
+        return String(fechaRaw).slice(0, 10);
+    }
+    const d = String(fechaObj.getDate()).padStart(2, "0");
+    const m = String(fechaObj.getMonth() + 1).padStart(2, "0");
+    const y = fechaObj.getFullYear();
+    return `${d}/${m}/${y}`;
+}
+
+function normalizarComentarioBackend(item) {
+    return {
+        id: item.id,
+        fecha: formatearFechaComentario(item.fecha),
+        cliente: item.nombreCliente || "Cliente",
+        estrellas: Number(item.calificacion ?? 0),
+        texto: item.texto ?? "",
+        estado: String(item.estado || "pendiente").toLowerCase()
+    };
+}
+
+function actualizarTituloComentarios() {
+    const tituloEl = document.getElementById("tituloSeccionComentarios");
+    if (!tituloEl) return;
+
+    const titulos = {
+        pendiente: "Moderación de Reseñas Pendientes",
+        aprobado: "Reseñas Aprobadas",
+        rechazado: "Reseñas Rechazadas"
+    };
+    tituloEl.textContent = titulos[estadoPanel.pestanaComentarioActiva] || "Moderación de Reseñas";
+}
+
+async function cargarComentariosDesdeBackend() {
+    const tbody = document.getElementById("tbodyComentarios");
+    actualizarTituloComentarios();
+
+    if (tbody) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="5" class="text-center text-muted py-4">
+                    Cargando comentarios desde la base de datos...
+                </td>
+            </tr>`;
+    }
+
+    const estadoFiltro = estadoPanel.pestanaComentarioActiva || "pendiente";
+
+    try {
+        const resp = await fetch(`${API_ENDPOINTS.comentarios}?estado=${encodeURIComponent(estadoFiltro)}`, {
+            credentials: "include",
+            headers: { "Accept": "application/json" }
+        });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        estadoPanel.comentarios = Array.isArray(data) ? data.map(normalizarComentarioBackend) : [];
+        renderizarComentarios();
+    } catch (err) {
+        console.error("Error cargando comentarios:", err);
+        estadoPanel.comentarios = [];
+        renderizarComentarios();
+        mostrarAlertaGlobal("No se pudieron cargar los comentarios desde el servidor.", "danger");
+    }
+}
+
+function renderizarAccionesComentario(id, estadoActual) {
+    if (estadoActual === "pendiente") {
+        return `
+            <button type="button" class="btn-aprobar-resena" onclick="moderarComentario(${id}, 'aprobado')">Aprobar / Visto Bueno</button>
+            <button type="button" class="btn-rechazar-resena" onclick="moderarComentario(${id}, 'rechazado')">Rechazar</button>
+        `;
+    }
+
+    if (estadoActual === "aprobado") {
+        return `
+            <button type="button" class="btn-rechazar-resena" onclick="moderarComentario(${id}, 'rechazado')">Rechazar</button>
+            <button type="button" class="btn-tabla-editar" onclick="moderarComentario(${id}, 'pendiente')">Marcar Pendiente</button>
+        `;
+    }
+
+    return `
+        <button type="button" class="btn-aprobar-resena" onclick="moderarComentario(${id}, 'aprobado')">Aprobar</button>
+        <button type="button" class="btn-tabla-editar" onclick="moderarComentario(${id}, 'pendiente')">Marcar Pendiente</button>
+    `;
+}
+
 function renderizarComentarios() {
     const tbody = document.getElementById("tbodyComentarios");
     if (!tbody) return;
 
+    const mensajesVacios = {
+        pendiente: "No hay reseñas pendientes de moderación.",
+        aprobado: "No hay reseñas aprobadas por el momento.",
+        rechazado: "No hay reseñas rechazadas por el momento."
+    };
+
     if (estadoPanel.comentarios.length === 0) {
+        const msg = mensajesVacios[estadoPanel.pestanaComentarioActiva] || "No hay reseñas en esta vista.";
         tbody.innerHTML = `
             <tr>
                 <td colspan="5" class="text-center text-muted py-4">
-                    No hay reseñas pendientes de moderación.
+                    ${escaparHtml(msg)}
                 </td>
             </tr>`;
         return;
@@ -514,25 +797,110 @@ function renderizarComentarios() {
                 <td><span class="estrellas-doradas">${llenas}${vacias}</span></td>
                 <td>${escaparHtml(item.texto)}</td>
                 <td class="text-end text-nowrap">
-                    <button type="button" class="btn-aprobar-resena" onclick="moderarComentario(${item.id}, 'APROBADO')">Aprobar / Visto Bueno</button>
-                    <button type="button" class="btn-rechazar-resena" onclick="moderarComentario(${item.id}, 'RECHAZADO')">Rechazar</button>
+                    ${renderizarAccionesComentario(item.id, item.estado)}
                 </td>
             </tr>`;
     }).join("");
 }
 
-function moderarComentario(id, accion) {
-    estadoPanel.comentarios = estadoPanel.comentarios.filter((item) => item.id !== id);
-    renderizarComentarios();
-    const mensaje = accion === "APROBADO"
-        ? "Reseña aprobada para mostrarse en el sitio."
-        : "Reseña rechazada y removida de pendientes.";
-    mostrarAlertaGlobal(mensaje, accion === "APROBADO" ? "success" : "secondary");
+async function moderarComentario(id, nuevoEstado) {
+    try {
+        const resp = await fetch(`${API_ENDPOINTS.comentarios}/${id}/estado`, {
+            method: "PATCH",
+            credentials: "include",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify({ estado: nuevoEstado })
+        });
+
+        if (!resp.ok) {
+            const errJson = await resp.json().catch(() => null);
+            throw new Error(errJson?.error || `HTTP ${resp.status}`);
+        }
+
+        await cargarComentariosDesdeBackend();
+
+        const mensajes = {
+            aprobado: "Reseña aprobada correctamente.",
+            rechazado: "Reseña marcada como rechazada.",
+            pendiente: "Reseña devuelta a pendientes."
+        };
+        const tipoAlerta = nuevoEstado === "aprobado" ? "success" : "secondary";
+        mostrarAlertaGlobal(mensajes[nuevoEstado] || "Estado de reseña actualizado.", tipoAlerta);
+    } catch (err) {
+        console.error("Error actualizando estado de comentario:", err);
+        mostrarAlertaGlobal(err.message || "No se pudo actualizar el estado del comentario.", "danger");
+    }
 }
 
 /* =========================================================
-   USUARIOS Y ROLES
+   USUARIOS Y ROLES (CONECTADO A /api/usuarios)
    ========================================================= */
+function obtenerEmailAdminSesion() {
+    const rawSession = sessionStorage.getItem(SESSION_KEY);
+    if (!rawSession) return "";
+
+    try {
+        const sesion = JSON.parse(rawSession);
+        return sesion?.email || sesion?.correo || "";
+    } catch {
+        return "";
+    }
+}
+
+function normalizarUsuarioBackend(usr) {
+    const estaActivo = usr.activo !== undefined
+        ? Boolean(usr.activo)
+        : String(usr.estado || "").toLowerCase() === "activo";
+
+    let rolNombre = "STAFF";
+    if (usr.rol) {
+        rolNombre = String(usr.rol).toUpperCase();
+    } else if (Array.isArray(usr.roles) && usr.roles.length > 0) {
+        const primero = usr.roles[0];
+        rolNombre = String(typeof primero === "string" ? primero : (primero?.nombre || "STAFF")).toUpperCase();
+    }
+
+    return {
+        id: usr.id,
+        nombre: usr.nombre || "",
+        email: usr.email || "",
+        rol: rolNombre,
+        activo: estaActivo,
+        estado: estaActivo ? "Activo" : "Inactivo"
+    };
+}
+
+async function cargarUsuariosDesdeBackend() {
+    const tbody = document.getElementById("tbodyUsuarios");
+    if (tbody) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="5" class="text-center text-muted py-4">
+                    Cargando usuarios desde la base de datos...
+                </td>
+            </tr>`;
+    }
+
+    try {
+        const resp = await fetch(API_ENDPOINTS.usuarios, {
+            credentials: "include",
+            headers: { "Accept": "application/json" }
+        });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const data = await resp.json();
+        estadoPanel.usuarios = Array.isArray(data) ? data.map(normalizarUsuarioBackend) : [];
+        renderizarUsuarios();
+    } catch (err) {
+        console.error("Error cargando usuarios:", err);
+        estadoPanel.usuarios = [];
+        renderizarUsuarios();
+        mostrarAlertaGlobal("No se pudieron cargar los usuarios desde el servidor.", "danger");
+    }
+}
+
 function renderizarUsuarios() {
     const tbody = document.getElementById("tbodyUsuarios");
     if (!tbody) return;
@@ -582,8 +950,21 @@ function abrirModalUsuario(id = null) {
     const form = document.getElementById("formUsuario");
     const tituloModal = document.getElementById("modalUsuarioLabel");
     const inputPass = document.getElementById("usuarioPassword");
+    const inputAdminPass = document.getElementById("adminConfirmPassword");
     if (form) form.reset();
     document.getElementById("usuarioId").value = "";
+    if (inputAdminPass) inputAdminPass.value = "";
+
+    // Restablece los campos de contraseña a oculto y el ícono a "ojito" normal
+    document.querySelectorAll('#modalUsuario [data-toggle-password]').forEach((btn) => {
+        const input = document.getElementById(btn.dataset.togglePassword);
+        const icon = btn.querySelector("i");
+        if (input) input.type = "password";
+        if (icon) {
+            icon.classList.remove("fa-eye-slash");
+            icon.classList.add("fa-eye");
+        }
+    });
 
     if (id !== null) {
         const usr = estadoPanel.usuarios.find((item) => item.id === id);
@@ -605,7 +986,7 @@ function abrirModalUsuario(id = null) {
     if (modalUsuarioInstancia) modalUsuarioInstancia.show();
 }
 
-function guardarUsuario(event) {
+async function guardarUsuario(event) {
     event.preventDefault();
     const idVal = document.getElementById("usuarioId").value;
     const nombre = document.getElementById("usuarioNombre").value.trim();
@@ -613,30 +994,113 @@ function guardarUsuario(event) {
     const password = document.getElementById("usuarioPassword").value;
     const rol = document.getElementById("usuarioRol").value;
     const estado = document.getElementById("usuarioEstado").value;
+    const inputAdminPass = document.getElementById("adminConfirmPassword");
+    const passwordAdmin = inputAdminPass ? inputAdminPass.value : "";
+    const emailAdmin = obtenerEmailAdminSesion();
 
-    if (!nombre || !email) return;
-
-    if (idVal) {
-        const idNum = Number(idVal);
-        estadoPanel.usuarios = estadoPanel.usuarios.map((usr) =>
-            usr.id === idNum
-                ? { ...usr, nombre, email, rol, estado, ...(password ? { password } : {}) }
-                : usr
-        );
-        mostrarAlertaGlobal("Usuario y rol actualizados.", "success");
-    } else {
-        estadoPanel.usuarios.push({ id: Date.now(), nombre, email, password, rol, estado });
-        mostrarAlertaGlobal("Usuario registrado correctamente.", "success");
+    if (!nombre || !email) {
+        mostrarAlertaGlobal("Completa el nombre y correo del usuario.", "warning");
+        return;
     }
 
-    renderizarUsuarios();
-    if (modalUsuarioInstancia) modalUsuarioInstancia.hide();
+    if (!idVal && !password) {
+        mostrarAlertaGlobal("Ingresa una contraseña para el nuevo usuario.", "warning");
+        return;
+    }
+
+    if (!passwordAdmin) {
+        mostrarAlertaGlobal("Debes ingresar tu contraseña de administrador para confirmar.", "warning");
+        return;
+    }
+
+    if (!emailAdmin) {
+        mostrarAlertaGlobal("No se encontró el correo del administrador en sesión. Inicia sesión nuevamente.", "danger");
+        return;
+    }
+
+    const esEdicion = Boolean(idVal);
+    const payload = {
+        nombre,
+        email,
+        ...(password ? { password } : {}),
+        rol,
+        activo: estado === "Activo",
+        emailAdmin,
+        passwordAdmin
+    };
+
+    const url = esEdicion ? `${API_ENDPOINTS.usuarios}/${Number(idVal)}` : API_ENDPOINTS.usuarios;
+    const method = esEdicion ? "PUT" : "POST";
+
+    try {
+        const resp = await fetch(url, {
+            method,
+            credentials: "include",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify(payload)
+        });
+
+        if (!resp.ok) {
+            const errJson = await resp.json().catch(() => null);
+            throw new Error(errJson?.error || `HTTP ${resp.status}`);
+        }
+
+        await cargarUsuariosDesdeBackend();
+        mostrarAlertaGlobal(
+            esEdicion ? "Usuario y rol actualizados correctamente." : "Usuario registrado correctamente.",
+            "success"
+        );
+        if (modalUsuarioInstancia) modalUsuarioInstancia.hide();
+    } catch (err) {
+        console.error("Error guardando usuario:", err);
+        mostrarAlertaGlobal(err.message || "No se pudo guardar el usuario.", "danger");
+    }
 }
 
-function eliminarUsuario(id) {
-    estadoPanel.usuarios = estadoPanel.usuarios.filter((usr) => usr.id !== id);
-    renderizarUsuarios();
-    mostrarAlertaGlobal("Usuario eliminado.", "warning");
+async function eliminarUsuario(id) {
+    const usr = estadoPanel.usuarios.find((item) => item.id === id);
+    const nombreUsr = usr?.nombre ? `"${usr.nombre}"` : `el usuario #${id}`;
+    const emailAdmin = obtenerEmailAdminSesion();
+
+    if (!emailAdmin) {
+        mostrarAlertaGlobal("No se encontró el correo del administrador en sesión. Inicia sesión nuevamente.", "danger");
+        return;
+    }
+
+    const passwordAdmin = window.prompt(
+        `Vas a eliminar a ${nombreUsr}. Ingresa tu contraseña de administrador para confirmar:`
+    );
+    if (passwordAdmin === null) return;
+    if (!passwordAdmin.trim()) {
+        mostrarAlertaGlobal("Debes ingresar tu contraseña de administrador para eliminar.", "warning");
+        return;
+    }
+
+    try {
+        const resp = await fetch(`${API_ENDPOINTS.usuarios}/${id}`, {
+            method: "DELETE",
+            credentials: "include",
+            headers: {
+                "Content-Type": "application/json",
+                "Accept": "application/json"
+            },
+            body: JSON.stringify({ emailAdmin, passwordAdmin })
+        });
+
+        if (!resp.ok) {
+            const errJson = await resp.json().catch(() => null);
+            throw new Error(errJson?.error || `HTTP ${resp.status}`);
+        }
+
+        await cargarUsuariosDesdeBackend();
+        mostrarAlertaGlobal("Usuario eliminado correctamente.", "warning");
+    } catch (err) {
+        console.error("Error eliminando usuario:", err);
+        mostrarAlertaGlobal(err.message || "No se pudo eliminar el usuario.", "danger");
+    }
 }
 
 /* =========================================================

@@ -2,37 +2,67 @@ package com.consabor.app.service;
 
 import com.consabor.app.model.Comentario;
 import com.consabor.app.repository.ComentarioRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.util.List;
+import java.util.Set;
 
 @Service
 public class ComentarioService {
 
-    @Autowired
-    private ComentarioRepository comentarioRepository;
+    private static final Set<String> ESTADOS_VALIDOS = Set.of("pendiente", "aprobado", "rechazado");
+
+    private final ComentarioRepository comentarioRepository;
+
+    public ComentarioService(ComentarioRepository comentarioRepository) {
+        this.comentarioRepository = comentarioRepository;
+    }
 
     public List<Comentario> obtenerTop10Aprobados() {
         return comentarioRepository.findTop10ByEstadoOrderByCalificacionDescFechaDesc("aprobado");
     }
 
+    public List<Comentario> listarComentarios(String estado) {
+        if (estado == null || estado.isBlank() || estado.equalsIgnoreCase("todos")) {
+            return comentarioRepository.findAllByOrderByFechaDesc();
+        }
+        String estadoNormalizado = normalizarYValidarEstado(estado);
+        return comentarioRepository.findByEstadoOrderByFechaDesc(estadoNormalizado);
+    }
+
     public Comentario guardarComentario(Comentario comentario) {
-        // --- SEGURIDAD ---
-        // 1. Forzamos que el estado SIEMPRE sea "pendiente" (nadie puede aprobarse solo)
         comentario.setEstado("pendiente");
-        
-        // 2. Limpiamos el texto de posibles etiquetas HTML (Sanitización contra XSS)
+
         String textoSeguro = sanitizarTexto(comentario.getTexto());
         comentario.setTexto(textoSeguro);
 
-        // 3. Guardamos en la BD
         return comentarioRepository.save(comentario);
     }
 
-    // Función auxiliar para quitar <script> y otras etiquetas HTML maliciosas
+    @Transactional
+    public Comentario actualizarEstado(Long id, String nuevoEstado) {
+        Comentario existente = comentarioRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Comentario no encontrado con ID: " + id));
+
+        String estadoNormalizado = normalizarYValidarEstado(nuevoEstado);
+
+        existente.setEstado(estadoNormalizado);
+        return comentarioRepository.save(existente);
+    }
+
+    private String normalizarYValidarEstado(String estado) {
+        String normalizado = estado.trim().toLowerCase();
+        if (!ESTADOS_VALIDOS.contains(normalizado)) {
+            throw new IllegalArgumentException(
+                    "Estado inválido: '" + estado + "'. Use: pendiente, aprobado o rechazado."
+            );
+        }
+        return normalizado;
+    }
+
     private String sanitizarTexto(String texto) {
         if (texto == null) return "";
-        // Reemplaza <, > y comillas para evitar inyección de HTML
         return texto.replace("<", "&lt;")
                     .replace(">", "&gt;")
                     .replace("\"", "&quot;")
