@@ -25,7 +25,7 @@ Para cargar la estructura y los datos de prueba en `consabor_db`:
 1. Abre MySQL Workbench.
 2. Ve al menú superior Server > Data Import.
 3. Selecciona la opción Import from Self-Contained File.
-4. Busca y selecciona el archivo `consabor_db_backup.sql`.
+4. Busca y selecciona el archivo `consabor_db_backup.sql_2`.
    * Ruta del archivo: `src/main/resources/consabor_db_backup.sql` (también puedes revisar la carpeta `database/` si contiene scripts complementarios).
 5. Haz clic en Start Import.
 
